@@ -52,7 +52,6 @@ git clone https://github.com/201flaviosilva/201flaviosilva.github.io.git
 cd 201flaviosilva.github.io
 nvm use
 npm i
-npm run i:all
 npm start
 ```
 

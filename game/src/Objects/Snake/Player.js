@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import GlobalConfigs from "../../Configs";
 import EventSystem, { EVENTS_NAMES } from "../Common/EventSystem";
 
@@ -14,10 +15,10 @@ export default class Player {
 	constructor(scene, x, y) {
 		this.scene = scene;
 
-		this.headPosition = new Phaser.Geom.Point(x, y); // Vector2 ?
+		this.headPosition = new Phaser.Math.Vector2(x, y);
 		this.body = new Body(scene, { classType: BodyElement, });
 		this.head = this.body.create(x, y, "Duke", DIRECTIONS.RIGHT).setScale(0.5).setDepth(100);
-		this.tail = new Phaser.Geom.Point(x, y);
+		this.tail = new Phaser.Math.Vector2(x, y);
 
 		this.isAlive = true;
 		this.speed = SNAKE_NORMAL_SPEED;
@@ -93,9 +94,9 @@ export default class Player {
 
 		// Change individual body elements direction
 		this.body.getFirst(true).setDirection(this.heading);
-		const reversedBody = this.body.getChildren().slice().reverse();
-		for (let i = 0; i < reversedBody.length - 1; i++) {
-			reversedBody[i].setDirection(reversedBody[i + 1].direction);
+		const bodyElements = this.body.getChildren();
+		for (let i = bodyElements.length - 1; i > 0; i--) {
+			bodyElements[i].setDirection(bodyElements[i - 1].direction);
 		}
 	}
 

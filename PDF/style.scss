@@ -74,12 +74,10 @@ body {
   }
 
   #modal {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 1000;
-    display: none;
+    margin: auto;
+    padding: 0;
+    border: none;
+    background: none;
 
     div.modal-container {
       min-width: 320px;
@@ -126,10 +124,10 @@ body {
           transform: rotate(90deg);
         }
       }
+    }
 
-      &::backdrop {
-        background: rgba(0, 0, 0, 0.8);
-      }
+    &::backdrop {
+      background: rgba(0, 0, 0, 0.8);
     }
   }
 

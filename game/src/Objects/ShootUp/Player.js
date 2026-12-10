@@ -1,11 +1,10 @@
-import { Arrays } from "utilidades";
+import Phaser from "phaser";
 
 import GlobalConfigs from "../../Configs";
 import { generatePlayerParticles } from "./Particles";
 
 import ShootGroup from "./Shoot";
 
-const { choice } = Arrays;
 const SPRITES = ["HTML5", "CSS3", "JS", "React", "SASS"];
 
 export default class Player extends Phaser.Physics.Arcade.Sprite {
@@ -22,25 +21,27 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
 
     // Move particles
     const { hittedEmitter, moveEmitter1, moveEmitter2A, moveEmitter2B } =
-      generatePlayerParticles(scene, this, x, y);
+      generatePlayerParticles(scene, this);
     this.hittedEmitter = hittedEmitter;
     this.moveEmitter1 = moveEmitter1;
     this.moveEmitter2A = moveEmitter2A;
     this.moveEmitter2B = moveEmitter2B;
 
+    // persist: since 3.60 a finished tween is destroyed unless it persists, and this one is replayed on every hit
     this.hittedTween = scene.tweens.add({
       targets: [this],
       repeat: 4,
       yoyo: true,
       paused: true,
+      persist: true,
       ease: "Power4",
       duration: 100,
       scale: { from: 1, to: 0.75 },
       alpha: { from: 1, to: 0.5 },
       onUpdate: () => this.refreshBody(),
       onComplete: () => {
-        this.setTint(0xffffff);
-        this.moveEmitter1.setTint(0xffffff);
+        this.clearTint();
+        this.moveEmitter1.setParticleTint(0xffffff);
         this.moveEmitter2A.start();
         this.moveEmitter2B.start();
       },
@@ -54,13 +55,11 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
 
   hitted() {
     this.setTint(0xff0000);
-    this.moveEmitter1.setTint(0xff0000);
+    this.moveEmitter1.setParticleTint(0xff0000);
     this.particlesExplode();
     this.moveEmitter2A.stop();
     this.moveEmitter2B.stop();
-    this.hittedTween.isPlaying()
-      ? this.hittedTween.restart()
-      : this.hittedTween.play();
+    this.hittedTween.restart();
   }
 
   particlesExplode() {
@@ -78,7 +77,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
   }
 
   fire() {
-    const sprite = choice(SPRITES);
+    const sprite = Phaser.Utils.Array.GetRandom(SPRITES);
     const shoot = this.shootGroup.getNewShoot(this.x, this.y, sprite);
     if (shoot) this.timeNextFire = this.time + this.marginShoots;
   }

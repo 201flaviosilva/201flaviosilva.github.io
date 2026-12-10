@@ -1,10 +1,11 @@
+import Phaser from "phaser";
 import GlobalConfigs from "../Configs";
 
 import { TextStyle } from "../Theme";
 
 export default class AnimateTitle extends Phaser.GameObjects.Text {
 	constructor(scene, x, y, text) {
-		const formattedText = " " + text + " ";
+		const formattedText = ` ${text} `;
 		super(scene, x, y, formattedText, TextStyle.components.animateTitle);
 
 		this.setOrigin(0.5);

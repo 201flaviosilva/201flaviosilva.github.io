@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import GlobalConfigs from "../../Configs";
 import LangManager from "../../Lang/LangManager";
 
@@ -59,7 +60,7 @@ export default class Pascal extends Phaser.Scene {
 	}
 
 	createWorld() {
-		const { width, height, middleWidth, middleHeight } = GlobalConfigs.screen;
+		const { height, middleWidth, middleHeight } = GlobalConfigs.screen;
 		this.powerShootGroup = this.physics.add.group({ classType: Power, runChildUpdate: true });
 
 		{
@@ -145,7 +146,7 @@ export default class Pascal extends Phaser.Scene {
 	}
 
 	createSkyTales() {
-		const { width, height, middleWidth, middleHeight } = GlobalConfigs.screen;
+		const { middleHeight } = GlobalConfigs.screen;
 
 		this.skyTilesGroup = this.physics.add.staticGroup({ classType: SkyTiles, });
 		this.cratePowerGroup = this.physics.add.staticGroup({ classType: CratePower, runChildUpdate: true });
@@ -183,28 +184,15 @@ export default class Pascal extends Phaser.Scene {
 
 	createStartEnemies() {
 		this.dukes = this.physics.add.group({ classType: Duke, runChildUpdate: true, });
+		this.spawnDukes([1280, 2300, 2800, 2900]);
+	}
 
-		{ // Duke 1
-			const duke = this.dukes.get(1280);
-			if (duke) duke.generate();
-		}
-
-		{ // Duke 2
-			const duke = this.dukes.get(2300);
-			if (duke) duke.generate();
-		}
-
-		{ // Dukes 3
-			const duke1 = this.dukes.get(2800);
-			if (duke1) duke1.generate();
-
-			const duke2 = this.dukes.get(2900);
-			if (duke2) duke2.generate();
-		}
+	spawnDukes(positionsX) {
+		for (const x of positionsX) this.dukes.get(x, GlobalConfigs.screen.middleHeight)?.generate();
 	}
 
 	createPlayer() {
-		const { width, height, middleWidth, middleHeight } = GlobalConfigs.screen;
+		const { height, middleHeight } = GlobalConfigs.screen;
 
 		// Create Player
 		this.playersGroup = this.physics.add.group({
@@ -219,7 +207,7 @@ export default class Pascal extends Phaser.Scene {
 		this.player.body.setBoundsRectangle(bounds);
 
 		// Set camera follow player
-		this.cameras.main.setBounds(0, 0, SCENE_WIDTH, height, this.player);
+		this.cameras.main.setBounds(0, 0, SCENE_WIDTH, height);
 		this.cameras.main.startFollow(this.player, false, 0.1, 0.1);
 	}
 
@@ -269,12 +257,12 @@ export default class Pascal extends Phaser.Scene {
 
 		this.physics.add.overlap(this.powerShootGroup, this.dukes, (p, d) => {
 			p.destroy();
-			d.destroy();
+			d.kill();
 		}, null, this);
 
 		this.physics.add.overlap(this.player.shoots, this.dukes, (s, d) => {
 			s.destroy();
-			d.destroy();
+			d.kill();
 		}, null, this);
 
 		this.physics.add.overlap(this.castle, this.player, (c, p) => {
@@ -304,50 +292,15 @@ export default class Pascal extends Phaser.Scene {
 
 	createDukesIsland2() {
 		this.isIsland2DukesCreated = true;
-
-		const duke1 = this.dukes.get(4000);
-		if (duke1) duke1.generate();
-
-		const duke2 = this.dukes.get(4100);
-		if (duke2) duke2.generate();
+		this.spawnDukes([4000, 4100]);
 	}
 
 	createDukesIsland3() {
 		this.isIsland3DukesCreated = true;
 
-		// Group 1
-		const duke1_1 = this.dukes.get(5300);
-		if (duke1_1) duke1_1.generate();
-
-		// Group 2
-		const duke2_1 = this.dukes.get(5800);
-		if (duke2_1) duke2_1.generate();
-
-		const duke2_2 = this.dukes.get(6000);
-		if (duke2_2) duke2_2.generate();
-
-		// Group 3
 		const margin = 100;
-		const duke3_1 = this.dukes.get(SCENE_WIDTH - margin * 6);
-		if (duke3_1) duke3_1.generate();
-
-		const duke3_2 = this.dukes.get(SCENE_WIDTH - margin * 5);
-		if (duke3_2) duke3_2.generate();
-
-		const duke3_3 = this.dukes.get(SCENE_WIDTH - margin * 4);
-		if (duke3_3) duke3_3.generate();
-
-		const duke3_4 = this.dukes.get(SCENE_WIDTH - margin * 3);
-		if (duke3_4) duke3_4.generate();
-
-		const duke3_5 = this.dukes.get(SCENE_WIDTH - margin * 2);
-		if (duke3_5) duke3_5.generate();
-
-		const duke3_6 = this.dukes.get(SCENE_WIDTH - margin * 1);
-		if (duke3_6) duke3_6.generate();
-
-		const duke3_7 = this.dukes.get(SCENE_WIDTH);
-		if (duke3_7) duke3_7.generate();
+		const group3 = [6, 5, 4, 3, 2, 1, 0].map((n) => SCENE_WIDTH - margin * n);
+		this.spawnDukes([5300, 5800, 6000, ...group3]);
 	}
 }
 

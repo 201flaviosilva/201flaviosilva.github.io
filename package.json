@@ -1,24 +1,22 @@
 {
   "type": "module",
   "scripts": {
-    "i:game": "cd game && npm i",
-    "i:all": "concurrently \"npm run i:game\"",
-    "-i-": "echo 'instal'",
-    "ci:game": "cd game && npm ci",
-    "ci:all": "concurrently \"npm run ci:game\"",
-    "-ci-": "echo 'c instal'",
-    "start:game": "cd game && npm start",
-    "start:pdf": "live-server --port=8080 --open=./pdf --watch=./pdf",
+    "start:game": "npm start -w game",
+    "start:pdf": "five-server --port=8080 --open=./PDF --watch=./PDF",
     "start": "concurrently \"npm run start:game\" \"npm run start:pdf\"",
     "-start-": "echo 'start'",
-    "build:game": "cd game && npm run build",
-    "build": "concurrently \"npm run build:game\"",
+    "build": "npm run build -w game",
     "-build-": "echo 'build'",
     "copy-build": "node scripts/moveBuild.js"
   },
   "dependencies": {
-    "concurrently": "^9.2.1",
-    "fs-extra": "^11.3.2",
-    "live-server": "^1.2.2"
-  }
+    "concurrently": "^10.1.0",
+    "five-server": "^0.6.1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "game"
+  ]
 }

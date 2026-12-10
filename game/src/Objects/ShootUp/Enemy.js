@@ -1,79 +1,73 @@
-import { generateEnemyParticles } from "./Particles";
+import Phaser from "phaser";
+
+import {
+  ENEMY_DEATH_QUANTITY,
+  ENEMY_TRAIL_FREQUENCY,
+  getEnemyDeathEmitter,
+  getEnemyTrailEmitter,
+} from "./Particles";
 
 export class Enemy extends Phaser.Physics.Arcade.Sprite {
-	constructor(scene, x, y) {
-		super(scene, x, y, "Duke");
+  constructor(scene, x, y) {
+    super(scene, x, y, "Duke");
 
-		this.shootDelay = Phaser.Math.Between(1000, 10000);
+    this.setDepth(1);
+    this.setAngle(-90);
+    this.setScale(0.75);
 
-		this.setDepth(1);
-		this.setAngle(-90);
-		this.setScale(0.75);
+    this.trailEmitter = getEnemyTrailEmitter(scene);
+    this.deathEmitter = getEnemyDeathEmitter(scene);
+  }
 
-		this.shootTimer = scene.time.addEvent({
-			delay: this.shootDelay,
-			callback: this.fire,
-			callbackScope: this,
-			loop: true,
-		});
+  spawn(x, y) {
+    this.enableBody(true, x, y, true, true);
+    this.isDying = false;
+    this.nextTrailAt = 0;
 
-		const { particles, particlesEmitter, deadParticlesEmitter, } = generateEnemyParticles(scene, this);
-		this.particles = particles;
-		this.particlesEmitter = particlesEmitter;
-		this.deadParticlesEmitter = deadParticlesEmitter;
-	}
+    this.shootTimer = this.scene.time.addEvent({
+      delay: Phaser.Math.Between(1000, 10000),
+      callback: this.fire,
+      callbackScope: this,
+      loop: true,
+    });
 
-	fire() {
-		const shoot = this.scene.enemiesShootsGroup.getNewShoot(this.x, this.y);
-		if (shoot) shoot.setVelocityX(-400);
-	}
+    this.setVelocityX(-Phaser.Math.Between(50, 250));
+  }
 
-	kill() {
-		this.setTint(0xff0000);
-		this.setVisible(false);
-		this.disableBody();
+  fire() {
+    const shoot = this.scene.enemiesShootsGroup.getNewShoot(this.x, this.y);
+    if (shoot) shoot.setVelocityX(-400);
+  }
 
-		this.shootTimer.paused = true;
-		this.shootTimer.remove();
+  kill() {
+    if (this.isDying) return;
+    this.isDying = true;
 
-		this.particlesEmitter.stop();
-		this.deadParticlesEmitter.explode();
+    this.shootTimer.remove();
+    this.deathEmitter.explode(ENEMY_DEATH_QUANTITY, this.x, this.y);
+    this.disableBody(true, true);
+  }
 
-		const killTimer = this.scene.time.addEvent({
-			delay: 500,
-			callback: () => {
-				// End Destroy Enemy
-				this.deadParticlesEmitter.stop();
-				this.particles.destroy();
+  preUpdate(time) {
+    if (this.isDying) return;
 
-				killTimer.remove();
-				this.destroy();
-			},
-			callbackScope: this,
-			loop: false,
-			repeat: 0,
-		});
-	}
+    if (time >= this.nextTrailAt) {
+      this.trailEmitter.emitParticleAt(this.x, this.y, 1);
+      this.nextTrailAt = time + ENEMY_TRAIL_FREQUENCY;
+    }
 
-	preUpdate() {
-		if (-this.width > this.x) this.kill();
-	}
+    if (-this.width > this.x) this.kill();
+  }
 }
 
 export default class EnemyGroup extends Phaser.Physics.Arcade.Group {
-	constructor(world, scene) {
-		const config = {
-			classType: Enemy,
-			runChildUpdate: true,
-		};
-		super(world, scene, config);
-	}
+  constructor(world, scene) {
+    super(world, scene, { classType: Enemy, runChildUpdate: true });
+  }
 
-	getNewEnemy(x = 0, y = 0) {
-		const e = this.get(x, y);
-		if (e) {
-			e.setVelocityX(-Phaser.Math.Between(50, 250));
-			return e;
-		}
-	}
+  getNewEnemy(x = 0, y = 0) {
+    const enemy = this.get(x, y);
+    enemy?.spawn(x, y);
+    return enemy;
+  }
 }

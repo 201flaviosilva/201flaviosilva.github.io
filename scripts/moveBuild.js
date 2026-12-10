@@ -1,62 +1,28 @@
-import fs from "fs-extra";
-import path from "path";
+import { cp, mkdir, rm } from "node:fs/promises";
+import path from "node:path";
 
-const OUTPUT = "dist";
+const ROOT = path.resolve(import.meta.dirname, "..");
+const OUTPUT = path.join(ROOT, "dist");
 const OUTPUT_PROJECTS = "s";
 const PROJECTS = [{ path: "game", build: "dist" }];
 
-clear();
-copyPDFtoDist();
-PROJECTS.forEach(copyFolder);
+try {
+  await rm(OUTPUT, { recursive: true, force: true });
+  console.log(`✅ Successfully deleted the ${OUTPUT} folder.`);
 
-async function clear() {
-  const buildPath = path.resolve(`./${OUTPUT}`);
+  const pdfDir = path.join(ROOT, "PDF");
+  await cp(pdfDir, OUTPUT, { recursive: true, force: true });
+  console.log(`✅ Copied all contents from "${pdfDir}" to "${OUTPUT}"`);
 
-  if (fs.existsSync(buildPath)) {
-    try {
-      fs.rmSync(buildPath, { recursive: true, force: true });
-      console.log(`✅ Successfully deleted the ${OUTPUT} folder.`);
-    } catch (err) {
-      console.error(`❌ Error deleting the ${OUTPUT} folder:`, err);
-    }
-  } else {
-    console.log(`!! -> No ${OUTPUT} folder found.`);
-  }
-}
+  for (const project of PROJECTS) {
+    const sourceDir = path.join(ROOT, project.path, project.build);
+    const targetDir = path.join(OUTPUT, OUTPUT_PROJECTS, project.path);
 
-async function copyFolder(project) {
-  try {
-    // Define paths
-    const sourceDir = path.resolve(`./${project.path}/${project.build}`);
-    const targetDir = path.resolve(
-      `./${OUTPUT}/${OUTPUT_PROJECTS}/${project.path}`
-    );
-
-    // Ensure destination directory exists
-    await fs.ensureDir(path.dirname(targetDir));
-
-    // Copy and rename folder
-    await fs.copy(sourceDir, targetDir);
-
+    await mkdir(path.dirname(targetDir), { recursive: true });
+    await cp(sourceDir, targetDir, { recursive: true, force: true });
     console.log(`✅ Successfully copied "${sourceDir}" to "${targetDir}"`);
-  } catch (err) {
-    console.error(`❌ Error copying folder : ${project.path}`, err);
   }
-}
-
-async function copyPDFtoDist() {
-  try {
-    const sourceDir = path.resolve("./PDF");
-    const targetDir = path.resolve(OUTPUT);
-
-    // Ensure destination exists
-    await fs.ensureDir(targetDir);
-
-    // Copy contents of ./PDF into ./dist
-    await fs.copy(sourceDir, targetDir, { overwrite: true });
-
-    console.log(`✅ Copied all contents from "${sourceDir}" to "${targetDir}"`);
-  } catch (err) {
-    console.error("❌ Error copying files:", err);
-  }
+} catch (err) {
+  console.error("❌ Error building the deploy folder:", err);
+  process.exitCode = 1;
 }

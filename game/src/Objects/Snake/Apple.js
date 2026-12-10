@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import GlobalConfigs from "../../Configs";
 
 const TILE_SIZE = GlobalConfigs.snakeTileSize;
@@ -24,7 +25,6 @@ export default class Apple extends Phaser.GameObjects.Sprite {
 
 	kill() {
 		this.animation.stop();
-		this.animation.remove();
 		this.isAlive = false;
 		this.destroy();
 	}

@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 export default class OptionsButton extends Phaser.Physics.Arcade.Sprite {
 	constructor(scene, x, y) {
 		super(scene, x, y);
@@ -23,7 +24,7 @@ export default class OptionsButton extends Phaser.Physics.Arcade.Sprite {
 	changeFrame(isYoyo = false) {
 		this.setFrame(this.frame.name === 1 ? 0 : 1);
 
-		if (isYoyo) setTimeout(() => this.changeFrame(), 1000);
+		if (isYoyo) this.scene.time.delayedCall(1000, () => this.changeFrame());
 	}
 
 	changeVisible(visible = true) {

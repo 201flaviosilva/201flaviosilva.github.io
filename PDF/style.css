@@ -49,12 +49,10 @@ body #open-modal-btn:active {
   transform: scale(0.95);
 }
 body #modal {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 1000;
-  display: none;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: none;
 }
 body #modal div.modal-container {
   min-width: 320px;
@@ -97,7 +95,7 @@ body #modal div.modal-container #close-modal-btn:hover {
   color: #80f2e7;
   transform: rotate(90deg);
 }
-body #modal div.modal-container::backdrop {
+body #modal::backdrop {
   background: rgba(0, 0, 0, 0.8);
 }
 body div.container {

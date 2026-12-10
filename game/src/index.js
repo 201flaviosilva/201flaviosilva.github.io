@@ -5,7 +5,7 @@ import Phaser from "phaser";
 import "./style.css";
 
 // Configs/Infos
-import packageJson from "../package.json";
+import { name, homepage, version } from "../package.json";
 import GlobalConfigs from "./Configs";
 import { Banner } from "./Theme";
 
@@ -19,9 +19,9 @@ import Preload from "./Scenes/Preload";
 import Start from "./Scenes/Start";
 
 const config = {
-  title: packageJson.name,
-  url: packageJson.homepage,
-  version: packageJson.version,
+  title: name,
+  url: homepage,
+  version,
   banner: {
     text: Banner.text,
     background: Banner.background,
@@ -68,5 +68,8 @@ const config = {
 };
 
 const game = new Phaser.Game(config);
+
+// Debug-only hook (?debug=true): lets devtools and the runtime smoke test reach the scenes
+if (GlobalConfigs.debug) window.game = game;
 
 // document.getElementById("favicon").setAttribute("href", favicon);
