@@ -141,7 +141,7 @@ body {
     // width: 794px; // width of a page (A4)
     // height: 1123px; // height of a page (A4)
     width: 210mm; // width of a page (A4)
-    height: 297mm; // height of a page (A4)
+    align-self: flex-start; // height follows the content, not the body
     background-color: $background-color;
 
     .heading {

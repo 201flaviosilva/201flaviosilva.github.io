@@ -2,13 +2,16 @@
   "type": "module",
   "scripts": {
     "start:game": "npm start -w game",
-    "start:pdf": "five-server PDF --port=8080",
+    "start:pdf": "concurrently -n css,pdf \"sass --watch PDF/style.scss PDF/style.css\" \"five-server PDF --port=8080\"",
     "start": "concurrently \"npm run start:game\" \"npm run start:pdf\"",
     "-start-": "echo 'start'",
     "build": "npm run build -w game",
     "build:deploy": "npm run build && npm run copy-build",
     "-build-": "echo 'build'",
     "copy-build": "node scripts/moveBuild.js"
+  },
+  "devDependencies": {
+    "sass": "^1.109.0"
   },
   "dependencies": {
     "concurrently": "^10.1.0",

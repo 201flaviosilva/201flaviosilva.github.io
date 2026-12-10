@@ -105,7 +105,7 @@ body div.container {
   flex-direction: column;
   position: relative;
   width: 210mm;
-  height: 297mm;
+  align-self: flex-start;
   background-color: #2f2c40;
 }
 body div.container .heading {
@@ -123,10 +123,8 @@ body div.container img.sticker {
   right: 16px;
   width: 128px;
   height: 128px;
-  -o-object-fit: contain;
-     object-fit: contain;
-  -o-object-position: center;
-     object-position: center;
+  object-fit: contain;
+  object-position: center;
 }
 body div.container header p.tag-cv-container *,
 body div.container footer p.tag-cv-container * {
@@ -209,4 +207,6 @@ body div.container main section.education {
     grid-template-columns: 1fr;
     gap: 0;
   }
-}/*# sourceMappingURL=style.css.map */
+}
+
+/*# sourceMappingURL=style.css.map */
