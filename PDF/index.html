@@ -23,19 +23,19 @@
 
 <body x-cloak="" x-data="cv">
 	<a :href="'?lang=' + other" :hreflang="other" :lang="other" @click.prevent="toggle()" class="language-switch"
-		href="?lang=pt" x-text="t.switchLabel"></a>
-	<button :aria-label="t.openModal" :title="t.openModal" @click="$refs.modal.showModal()" id="open-modal-btn"
+		href="?lang=pt" x-text="t.nav.switchLabel"></a>
+	<button :aria-label="t.nav.openModal" :title="t.nav.openModal" @click="$refs.modal.showModal()" id="open-modal-btn"
 		type="button">💻</button>
 	<dialog @click.self="$refs.modal.close()" id="modal" x-ref="modal">
 		<div class="modal-container">
-			<button :aria-label="t.closeModal" :title="t.closeModal" @click="$refs.modal.close()" id="close-modal-btn"
+			<button :aria-label="t.nav.closeModal" :title="t.nav.closeModal" @click="$refs.modal.close()" id="close-modal-btn"
 				type="button">❌</button>
-			<h3 x-text="t.linksHeading"></h3>
-			<a href="./s/game" rel="noopener" target="_blank" x-text="t.playGame"></a>
+			<h3 x-text="t.modal.linksHeading"></h3>
+			<a href="./s/game" rel="noopener" target="_blank" x-text="t.modal.playGame"></a>
 			<a href="https://github.com/201flaviosilva" rel="noopener" target="_blank">🐙 GitHub</a>
 			<a href="https://gitlab.com/201flaviosilva" rel="noopener" target="_blank">🦊 GitLab</a>
 			<a href="https://www.linkedin.com/in/fl%C3%A1vio-silva-2b069b146/" rel="noopener" target="_blank">💼 LinkedIn</a>
-			<h3 x-text="t.downloadHeading"></h3>
+			<h3 x-text="t.modal.downloadHeading"></h3>
 			<a href="https://github.com/201flaviosilva/201flaviosilva.github.io/releases/download/V2.2/FlavioSilva-PT.pdf"
 				lang="pt-PT">💾 CV em Português</a>
 			<a href="https://github.com/201flaviosilva/201flaviosilva.github.io/releases/download/V2.2/FlavioSilva-EN.pdf"
@@ -55,13 +55,13 @@
 		<main>
 			<div class="columns">
 				<section class="about-me">
-					<h2 class="heading-container"><span class="symbol">.</span><span class="heading" x-text="t.biography"></span>
+					<h2 class="heading-container"><span class="symbol">.</span><span class="heading" x-text="t.profile.heading"></span>
 					</h2>
-					<p x-text="t.about"></p>
+					<p x-text="t.profile.about"></p>
 				</section>
 				<div class="social-skills">
 					<section class="social">
-						<h2 class="heading-container"><span class="symbol">.</span><span class="heading" x-text="t.contacts"></span>
+						<h2 class="heading-container"><span class="symbol">.</span><span class="heading" x-text="t.contacts.heading"></span>
 						</h2>
 						<ul>
 							<li>GitHub: <a href="https://github.com/201flaviosilva"><span class="symbol">201flaviosilva</span></a>
@@ -77,22 +77,22 @@
 					</section>
 					<section class="skills">
 						<h2 class="heading-container"><span class="symbol">.</span><span class="heading"
-								x-text="t.skillsHeading">Skills</span></h2>
+								x-text="t.skills.heading">Skills</span></h2>
 						<p>HTML, CSS/SCSS<span class="symbol">;</span> JavaScript, TypeScript<span class="symbol">;</span> React,
 							Redux, Zustand<span class="symbol">;</span> Styled Components<span class="symbol">;</span> Micro
 							Front-Ends, Monorepo<span class="symbol">;</span> REST APIs, WebSocket<span class="symbol">;</span> Jest,
 							RTL, Vitest, Storybook<span class="symbol">;</span> Phaser, PIXI, Three.js, Fabric.js<span
 								class="symbol">;</span> Godot, Python, Java<span class="symbol">;</span> Git, GitHub, GitLab,
 							Bitbucket<span class="symbol">;</span> Azure DevOps, Figma<span class="symbol">;</span> Scrum, Kanban<span
-								class="symbol">;</span> <span x-text="t.portuguese"></span><span class="symbol">;</span> <span
-								x-text="t.english"></span><span class="symbol">;</span> <span x-text="t.spanish"></span><span
+								class="symbol">;</span> <span x-text="t.skills.languages[0]"></span><span class="symbol">;</span> <span
+								x-text="t.skills.languages[1]"></span><span class="symbol">;</span> <span x-text="t.skills.languages[2]"></span><span
 								class="symbol">;</span> </p>
 					</section>
 				</div>
 			</div>
 			<section class="work-experience">
 				<h2 class="heading-container"><span class="symbol">.</span><span class="heading"
-						x-text="t.workExperience"></span></h2>
+						x-text="t.work.heading"></span></h2>
 				<ul class="experience-list">
 					<!-- IT Sector -->
 					<li>
@@ -101,7 +101,7 @@
 							-
 							<span class="role">Front-End</span>
 							-
-							<span class="time" x-text="t.itSectorPeriod"></span>
+							<span class="time" x-text="t.work.itSector.period"></span>
 						</p>
 						<ul class="description">
 							<li>
@@ -116,11 +116,9 @@
 									Scrum<span class="symbol">;</span>
 								</p>
 							</li>
-							<li><span class="symbol-alternative">-</span> <span x-text="t.itSector1"></span></li>
-							<li><span class="symbol-alternative">-</span> <span x-text="t.itSector2"></span></li>
-							<li><span class="symbol-alternative">-</span> <span x-text="t.itSector3"></span></li>
-							<li><span class="symbol-alternative">-</span> <span x-text="t.itSector4"></span></li>
-							<li><span class="symbol-alternative">-</span> <span x-text="t.itSector5"></span></li>
+							<template x-for="item in t.work.itSector.items">
+								<li><span class="symbol-alternative">-</span> <span x-text="item"></span></li>
+							</template>
 						</ul>
 					</li>
 					<!-- Mindera -->
@@ -136,7 +134,7 @@
 								<p class="experience-title">
 									<span class="title">Mindera School</span>
 									-
-									<span class="role" x-text="t.teaching"></span>
+									<span class="role" x-text="t.work.minderaSchool.role"></span>
 									-
 									<span class="time">2022–2024</span>
 								</p>
@@ -153,10 +151,9 @@
 											Figma<span class="symbol">;</span>
 										</p>
 									</li>
-									<li><span class="symbol-alternative">-</span> <span x-text="t.school1"></span></li>
-									<li><span class="symbol-alternative">-</span> <span x-text="t.school2"></span></li>
-									<li><span class="symbol-alternative">-</span> <span x-text="t.school3"></span></li>
-									<li><span class="symbol-alternative">-</span> <span x-text="t.school4"></span></li>
+									<template x-for="item in t.work.minderaSchool.items">
+										<li><span class="symbol-alternative">-</span> <span x-text="item"></span></li>
+									</template>
 								</ul>
 							</li>
 							<!-- Mindera / FarFetch / NGG -->
@@ -182,11 +179,9 @@
 											Kanban<span class="symbol">;</span>
 										</p>
 									</li>
-									<li><span class="symbol-alternative">-</span> <span x-text="t.ngg1"></span></li>
-									<li><span class="symbol-alternative">-</span> <span x-text="t.ngg2"></span></li>
-									<li><span class="symbol-alternative">-</span> <span x-text="t.ngg3"></span></li>
-									<li><span class="symbol-alternative">-</span> <span x-text="t.ngg4"></span></li>
-									<li><span class="symbol-alternative">-</span> <span x-text="t.ngg5"></span></li>
+									<template x-for="item in t.work.ngg.items">
+										<li><span class="symbol-alternative">-</span> <span x-text="item"></span></li>
+									</template>
 								</ul>
 							</li>
 							<!-- Mindera / VRAI / Heat -->
@@ -211,10 +206,9 @@
 											Figma<span class="symbol">;</span>
 										</p>
 									</li>
-									<li><span class="symbol-alternative">-</span> <span x-text="t.vrai1"></span></li>
-									<li><span class="symbol-alternative">-</span> <span x-text="t.vrai2"></span></li>
-									<li><span class="symbol-alternative">-</span> <span x-text="t.vrai3"></span></li>
-									<li><span class="symbol-alternative">-</span> <span x-text="t.vrai4"></span></li>
+									<template x-for="item in t.work.vrai.items">
+										<li><span class="symbol-alternative">-</span> <span x-text="item"></span></li>
+									</template>
 								</ul>
 							</li>
 							<!-- Mindera / Mindera Gaming -->
@@ -237,10 +231,9 @@
 											Scrum<span class="symbol">;</span>
 										</p>
 									</li>
-									<li><span class="symbol-alternative">-</span> <span x-text="t.gaming1"></span></li>
-									<li><span class="symbol-alternative">-</span> <span x-text="t.gaming2"></span></li>
-									<li><span class="symbol-alternative">-</span> <span x-text="t.gaming3"></span></li>
-									<li><span class="symbol-alternative">-</span> <span x-text="t.gaming4"></span></li>
+									<template x-for="item in t.work.gaming.items">
+										<li><span class="symbol-alternative">-</span> <span x-text="item"></span></li>
+									</template>
 								</ul>
 							</li>
 						</ul>
@@ -253,73 +246,74 @@
 						<p class="experience-title">
 							<span class="title">PC Recover</span>
 							-
-							<span class="role" x-text="t.itTechnician"></span>
+							<span class="role" x-text="t.work.pcRecover.role"></span>
 							-
-							<span class="time" x-text="t.hours"></span>
+							<span class="time" x-text="t.work.pcRecover.period"></span>
 						</p>
 						<ul class="description">
 
-							<li><span class="symbol-alternative">-</span> <span x-text="t.pcRecover3"></span></li>
-							<li><span class="symbol-alternative">-</span> <span x-text="t.pcRecover1"></span></li>
-							<li><span class="symbol-alternative">-</span> <span x-text="t.pcRecover2"></span></li>
+							<template x-for="item in t.work.pcRecover.items">
+								<li><span class="symbol-alternative">-</span> <span x-text="item"></span></li>
+							</template>
 						</ul>
 					</li>
 					<li>
 						<p class="experience-title"><span class="title">Hospital Pedro Hispano</span> - <span class="role"
-								x-text="t.hospitalRole"></span> - <span class="time">2018</span></p>
+								x-text="t.work.hospital.role"></span> - <span class="time">2018</span></p>
 						<ul class="description">
-							<li><span class="symbol-alternative">-</span> <span x-text="t.hospital1"></span></li>
+							<li><span class="symbol-alternative">-</span> <span x-text="t.work.hospital.description"></span></li>
 						</ul>
 					</li>
 				</ul>
 			</section>
 			<section class="volunteering">
 				<h2 class="heading-container"><span class="symbol">.</span><span class="heading"
-						x-text="t.volunteeringHeading"></span></h2>
+						x-text="t.volunteering.heading"></span></h2>
 				<ul class="experience-list">
 					<li>
 						<p class="experience-title"><span class="title">Just a Change</span> – <span class="role"
-								x-text="t.volunteerCoordinator"></span> – <span class="time" x-text="t.current2026">2026–Present</span>
+								x-text="t.volunteering.jacCoordinator.role"></span> – <span class="time" x-text="t.volunteering.jacCoordinator.period">2026–Present</span>
 						</p>
 						<ul class="description">
-							<li><span class="symbol-alternative">-</span> <span x-text="t.jac1"></span></li>
-							<li><span class="symbol-alternative">-</span> <span x-text="t.jac2"></span></li>
-							<li><span class="symbol-alternative">-</span> <span x-text="t.jac3"></span></li>
+							<template x-for="item in t.volunteering.jacCoordinator.items">
+								<li><span class="symbol-alternative">-</span> <span x-text="item"></span></li>
+							</template>
 						</ul>
 					</li>
 					<li>
-						<p class="experience-title"><span class="title" x-text="t.matosinhosVolunteer"></span> – <span class="time"
-								x-text="t.current2025">2025–Present</span></p>
+						<p class="experience-title"><span class="title" x-text="t.volunteering.matosinhos.title"></span> – <span class="time"
+								x-text="t.volunteering.matosinhos.period">2025–Present</span></p>
 						<ul class="description">
-							<li><span class="symbol-alternative">-</span> <span x-text="t.matosinhosVolunteer1"></span></li>
+							<li><span class="symbol-alternative">-</span> <span x-text="t.volunteering.matosinhos.description"></span></li>
 						</ul>
 					</li>
 					<li>
 						<p class="experience-title"><span class="title">Just a Change</span> - <span class="role"
-								x-text="t.jacVolunteer"></span> - <span class="time">2024</span></p>
+								x-text="t.volunteering.jacVolunteer.role"></span> - <span class="time">2024</span></p>
 						<ul class="description">
-							<li><span class="symbol-alternative">-</span> <span x-text="t.jac4"></span></li>
+							<li><span class="symbol-alternative">-</span> <span x-text="t.volunteering.jacVolunteer.description"></span></li>
 						</ul>
 					</li>
 				</ul>
 			</section>
 			<section class="education">
-				<h2 class="heading-container"><span class="symbol">.</span><span class="heading" x-text="t.education"></span>
+				<h2 class="heading-container"><span class="symbol">.</span><span class="heading" x-text="t.education.heading"></span>
 				</h2>
 				<ul class="experience-list">
 					<li>
-						<p class="experience-title"><span class="title" x-text="t.nauTitle"></span> - <span
+						<p class="experience-title"><span class="title" x-text="t.education.nau.title"></span> - <span
 								class="institution">NAU</span> - <span class="institution">2026</span></p>
 						<ul class="description">
 							<li>
-								<p class="skills"><span class="symbol-alternative">-</span> <span x-text="t.nauSkill1"></span><span
-										class="symbol">;</span> <span x-text="t.nauSkill2"></span><span class="symbol">;</span> <span
-										x-text="t.nauSkill3"></span><span class="symbol">;</span> <span x-text="t.nauSkill4"></span><span
-										class="symbol">;</span> <span x-text="t.nauSkill5"></span><span class="symbol">;</span> <span
-										x-text="t.nauSkill6"></span><span class="symbol">;</span></p>
+								<p class="skills"><span class="symbol-alternative">-</span> <span x-text="t.education.nau.skills[0]"></span><span
+										class="symbol">;</span> <span x-text="t.education.nau.skills[1]"></span><span class="symbol">;</span> <span
+										x-text="t.education.nau.skills[2]"></span><span class="symbol">;</span> <span x-text="t.education.nau.skills[3]"></span><span
+										class="symbol">;</span> <span x-text="t.education.nau.skills[4]"></span><span class="symbol">;</span> <span
+										x-text="t.education.nau.skills[5]"></span><span class="symbol">;</span></p>
 							</li>
-							<li><span class="symbol-alternative">-</span> <span x-text="t.nau1"></span></li>
-							<li><span class="symbol-alternative">-</span> <span x-text="t.nau2"></span></li>
+							<template x-for="item in t.education.nau.items">
+								<li><span class="symbol-alternative">-</span> <span x-text="item"></span></li>
+							</template>
 						</ul>
 					</li>
 					<li>
@@ -328,10 +322,10 @@
 						<ul class="description">
 							<li>
 								<p class="skills"><span class="symbol-alternative">-</span> Module Federation<span
-										class="symbol">;</span> <span x-text="t.feSkill1"></span><span class="symbol">;</span> <span
-										x-text="t.feSkill2"></span><span class="symbol">;</span></p>
+										class="symbol">;</span> <span x-text="t.education.frontEnd.skills[0]"></span><span class="symbol">;</span> <span
+										x-text="t.education.frontEnd.skills[1]"></span><span class="symbol">;</span></p>
 							</li>
-							<li><span class="symbol-alternative">-</span> <span x-text="t.feCourse1"></span></li>
+							<li><span class="symbol-alternative">-</span> <span x-text="t.education.frontEnd.description"></span></li>
 						</ul>
 					</li>
 					<!-- Mindera School -->
@@ -358,14 +352,14 @@
 							</li>
 							<li>
 								<span class="symbol-alternative">-</span>
-								<span x-text="t.fullStack1"></span>
+								<span x-text="t.education.fullStack.description"></span>
 							</li>
 						</ul>
 					</li>
 					<!-- ESAG -->
 					<li>
 						<p class="experience-title">
-							<span class="title" x-text="t.esagTitle"></span>
+							<span class="title" x-text="t.education.esag.title"></span>
 							-
 							<span class="institution">ESAG</span>
 							-
@@ -375,7 +369,7 @@
 							<li>
 								<p class="skills">
 									<span class="symbol-alternative">-</span>
-									<span x-text="t.economics"></span><span class="symbol">;</span>
+									<span x-text="t.education.esag.economics"></span><span class="symbol">;</span>
 									Pascal/Lazarus<span class="symbol">;</span>
 									Visual Basic<span class="symbol">;</span>
 									Python<span class="symbol">;</span>
@@ -383,7 +377,7 @@
 							</li>
 							<li>
 								<span class="symbol-alternative">-</span>
-								<span x-text="t.esag1"></span>
+								<span x-text="t.education.esag.description"></span>
 							</li>
 						</ul>
 					</li>
