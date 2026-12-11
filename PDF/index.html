@@ -2,37 +2,39 @@
 <html lang="en">
 
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Flávio Silva — Front-End Developer. CV in English and Portuguese.">
+	<meta charset="utf-8" />
+	<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+	<meta content="Flávio Silva — Front-End Developer. CV in English and Portuguese." name="description" />
 	<title>Flávio Silva</title>
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/css-free-style@1.3.0/build/reset.min.css"
-		integrity="sha256-n81SgUrkQYk/j8F8crIAIXXYC+BvmW55MNdDamZPqJ0=" crossorigin="anonymous">
-	<link rel="stylesheet" href="./style.css">
-	<style>[x-cloak] { display: none !important; }</style>
-	<script src="./translations.js" defer></script>
-	<script src="./app.js" defer></script>
-	<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"
-		integrity="sha384-xIMl+lkjsDN8G/RIDBscY4bn6EwDgUiYfxXAt02gtaARqjJCvekwd9j1fMnY6n5x" crossorigin="anonymous" defer></script>
+	<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/css-free-style@1.3.0/build/reset.min.css"
+		integrity="sha256-n81SgUrkQYk/j8F8crIAIXXYC+BvmW55MNdDamZPqJ0=" rel="stylesheet" />
+	<link href="./style.css" rel="stylesheet" />
+	<style>
+		[x-cloak] {
+			display: none !important;
+		}
+	</style>
+	<script defer="" src="./translations.js"></script>
+	<script defer="" src="./app.js"></script>
+	<script crossorigin="anonymous" defer=""
+		integrity="sha384-xIMl+lkjsDN8G/RIDBscY4bn6EwDgUiYfxXAt02gtaARqjJCvekwd9j1fMnY6n5x"
+		src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
 
-<body x-data="cv" x-cloak>
-	<a href="?lang=pt" :href="'?lang=' + other" :lang="other" :hreflang="other" class="language-switch"
-		@click.prevent="toggle()" x-text="t.switchLabel"></a>
-	<button type="button" id="open-modal-btn" :title="t.openModal" :aria-label="t.openModal"
-		@click="$refs.modal.showModal()">&#128187;</button>
-
-	<dialog id="modal" x-ref="modal" @click.self="$refs.modal.close()">
+<body x-cloak="" x-data="cv">
+	<a :href="'?lang=' + other" :hreflang="other" :lang="other" @click.prevent="toggle()" class="language-switch"
+		href="?lang=pt" x-text="t.switchLabel"></a>
+	<button :aria-label="t.openModal" :title="t.openModal" @click="$refs.modal.showModal()" id="open-modal-btn"
+		type="button">💻</button>
+	<dialog @click.self="$refs.modal.close()" id="modal" x-ref="modal">
 		<div class="modal-container">
-			<button type="button" id="close-modal-btn" :title="t.closeModal" :aria-label="t.closeModal"
-				@click="$refs.modal.close()">&#10060;</button>
-
+			<button :aria-label="t.closeModal" :title="t.closeModal" @click="$refs.modal.close()" id="close-modal-btn"
+				type="button">❌</button>
 			<h3 x-text="t.linksHeading"></h3>
-			<a href="./s/game" target="_blank" rel="noopener" x-text="t.playGame"></a>
-			<a href="https://github.com/201flaviosilva" target="_blank" rel="noopener">🐙 GitHub</a>
-			<a href="https://gitlab.com/201flaviosilva" target="_blank" rel="noopener">🦊 GitLab</a>
-			<a href="https://www.linkedin.com/in/fl%C3%A1vio-silva-2b069b146/" target="_blank" rel="noopener">💼 LinkedIn</a>
-
+			<a href="./s/game" rel="noopener" target="_blank" x-text="t.playGame"></a>
+			<a href="https://github.com/201flaviosilva" rel="noopener" target="_blank">🐙 GitHub</a>
+			<a href="https://gitlab.com/201flaviosilva" rel="noopener" target="_blank">🦊 GitLab</a>
+			<a href="https://www.linkedin.com/in/fl%C3%A1vio-silva-2b069b146/" rel="noopener" target="_blank">💼 LinkedIn</a>
 			<h3 x-text="t.downloadHeading"></h3>
 			<a href="https://github.com/201flaviosilva/201flaviosilva.github.io/releases/download/V2.2/FlavioSilva-PT.pdf"
 				lang="pt-PT">💾 CV em Português</a>
@@ -40,10 +42,8 @@
 				lang="en">💾 English CV</a>
 		</div>
 	</dialog>
-
 	<div class="container">
-		<img src="./FlavioSticker.png" alt="Flávio Silva" :alt="t.stickerAlt" class="sticker">
-
+		<img :alt="t.stickerAlt" alt="Flávio Silva" class="sticker" src="./FlavioSticker.png" />
 		<header>
 			<p class="tag-cv-container">
 				<span class="symbol">&lt;</span><span class="heading">CV</span><span class="symbol">&gt;</span>
@@ -52,48 +52,48 @@
 				<p class="name">Flávio Silva</p>
 			</div>
 		</header>
-
 		<main>
 			<div class="columns">
 				<section class="about-me">
-					<h2 class="heading-container"><span class="symbol">.</span><span class="heading" x-text="t.biography"></span></h2>
+					<h2 class="heading-container"><span class="symbol">.</span><span class="heading" x-text="t.biography"></span>
+					</h2>
 					<p x-text="t.about"></p>
 				</section>
-
 				<div class="social-skills">
 					<section class="social">
-						<h2 class="heading-container"><span class="symbol">.</span><span class="heading" x-text="t.contacts"></span></h2>
+						<h2 class="heading-container"><span class="symbol">.</span><span class="heading" x-text="t.contacts"></span>
+						</h2>
 						<ul>
-							<li>GitHub: <a href="https://github.com/201flaviosilva"><span class="symbol">201flaviosilva</span></a></li>
-							<li>LinkedIn: <a href="https://www.linkedin.com/in/fl%C3%A1vio-silva-2b069b146/"><span class="symbol">Flávio Silva</span></a></li>
-							<li>Web: <a href="https://201flaviosilva.github.io/"><span class="symbol">201flaviosilva.github.io</span></a></li>
+							<li>GitHub: <a href="https://github.com/201flaviosilva"><span class="symbol">201flaviosilva</span></a>
+							</li>
+							<li>LinkedIn: <a href="https://www.linkedin.com/in/fl%C3%A1vio-silva-2b069b146/"><span
+										class="symbol">Flávio Silva</span></a></li>
+							<li>Web: <a href="https://201flaviosilva.github.io/"><span
+										class="symbol">201flaviosilva.github.io</span></a></li>
 							<li>Tel: <a href="tel:+351916887198"><span class="symbol">+351 916 887 198</span></a></li>
-							<li>@: <a href="mailto:flavioandre_ls2001@hotmail.com"><span class="symbol">flavioandre_ls2001@hotmail.com</span></a></li>
+							<li>@: <a href="mailto:flavioandre_ls2001@hotmail.com"><span
+										class="symbol">flavioandre_ls2001@hotmail.com</span></a></li>
 						</ul>
 					</section>
-
 					<section class="skills">
-						<h2 class="heading-container"><span class="symbol">.</span><span class="heading">Skills</span></h2>
-						<p>
-							HTML<span class="symbol">;</span>
-							CSS/SCSS<span class="symbol">;</span>
-							JavaScript/TypeScript<span class="symbol">;</span>
-							React, Zustand<span class="symbol">;</span>
-							Styled Components<span class="symbol">;</span>
-							Jest/RTL/Vitest<span class="symbol">;</span>
-							Phaser, PIXI<span class="symbol">;</span>
-							Godot, Python<span class="symbol">;</span>
-							Git/GitHub<span class="symbol">;</span>
-							<span x-text="t.portuguese"></span><span class="symbol">;</span>
-							<span x-text="t.english"></span><span class="symbol">;</span>
-						</p>
+						<h2 class="heading-container"><span class="symbol">.</span><span class="heading"
+								x-text="t.skillsHeading">Skills</span></h2>
+						<p>HTML, CSS/SCSS<span class="symbol">;</span> JavaScript, TypeScript<span class="symbol">;</span> React,
+							Redux, Zustand<span class="symbol">;</span> Styled Components<span class="symbol">;</span> Micro
+							Front-Ends, Monorepo<span class="symbol">;</span> REST APIs, WebSocket<span class="symbol">;</span> Jest,
+							RTL, Vitest, Storybook<span class="symbol">;</span> Phaser, PIXI, Three.js, Fabric.js<span
+								class="symbol">;</span> Godot, Python, Java<span class="symbol">;</span> Git, GitHub, GitLab,
+							Bitbucket<span class="symbol">;</span> Azure DevOps, Figma<span class="symbol">;</span> Scrum, Kanban<span
+								class="symbol">;</span> <span x-text="t.portuguese"></span><span class="symbol">;</span> <span
+								x-text="t.english"></span><span class="symbol">;</span> <span x-text="t.spanish"></span><span
+								class="symbol">;</span> </p>
 					</section>
 				</div>
 			</div>
-
 			<section class="work-experience">
-				<h2 class="heading-container"><span class="symbol">.</span><span class="heading" x-text="t.workExperience"></span></h2>
-				<ul>
+				<h2 class="heading-container"><span class="symbol">.</span><span class="heading"
+						x-text="t.workExperience"></span></h2>
+				<ul class="experience-list">
 					<!-- IT Sector -->
 					<li>
 						<p class="experience-title">
@@ -101,7 +101,7 @@
 							-
 							<span class="role">Front-End</span>
 							-
-							<span class="time" x-text="t.present"></span>
+							<span class="time" x-text="t.itSectorPeriod"></span>
 						</p>
 						<ul class="description">
 							<li>
@@ -116,22 +116,21 @@
 									Scrum<span class="symbol">;</span>
 								</p>
 							</li>
-							<li>
-								<span class="symbol-alternative">-</span>
-								<span x-text="t.itSector1"></span><span class="symbol">;</span>
-								<span x-text="t.itSector2"></span><span class="symbol">;</span>
-							</li>
+							<li><span class="symbol-alternative">-</span> <span x-text="t.itSector1"></span></li>
+							<li><span class="symbol-alternative">-</span> <span x-text="t.itSector2"></span></li>
+							<li><span class="symbol-alternative">-</span> <span x-text="t.itSector3"></span></li>
+							<li><span class="symbol-alternative">-</span> <span x-text="t.itSector4"></span></li>
+							<li><span class="symbol-alternative">-</span> <span x-text="t.itSector5"></span></li>
 						</ul>
 					</li>
-
 					<!-- Mindera -->
 					<li>
 						<p class="experience-title">
 							<span class="symbol">&lt;</span><span class="title">Mindera</span><span class="symbol">&gt;</span>
 							-
-							<span class="time">2020/2024</span>
+							<span class="time">2020–2024</span>
 						</p>
-						<ul>
+						<ul class="experience-list">
 							<!-- Mindera / Mindera School -->
 							<li>
 								<p class="experience-title">
@@ -139,7 +138,7 @@
 									-
 									<span class="role" x-text="t.teaching"></span>
 									-
-									<span class="time">2022/2024</span>
+									<span class="time">2022–2024</span>
 								</p>
 								<ul class="description">
 									<li>
@@ -154,14 +153,12 @@
 											Figma<span class="symbol">;</span>
 										</p>
 									</li>
-									<li>
-										<span class="symbol-alternative">-</span>
-										<span x-text="t.school1"></span><span class="symbol">;</span>
-										<span x-text="t.school2"></span><span class="symbol">;</span>
-									</li>
+									<li><span class="symbol-alternative">-</span> <span x-text="t.school1"></span></li>
+									<li><span class="symbol-alternative">-</span> <span x-text="t.school2"></span></li>
+									<li><span class="symbol-alternative">-</span> <span x-text="t.school3"></span></li>
+									<li><span class="symbol-alternative">-</span> <span x-text="t.school4"></span></li>
 								</ul>
 							</li>
-
 							<!-- Mindera / FarFetch / NGG -->
 							<li>
 								<p class="experience-title">
@@ -169,7 +166,7 @@
 									-
 									<span class="role">Front-End</span>
 									-
-									<span class="time">2023/2024</span>
+									<span class="time">2023–2024</span>
 								</p>
 								<ul class="description">
 									<li>
@@ -185,14 +182,13 @@
 											Kanban<span class="symbol">;</span>
 										</p>
 									</li>
-									<li>
-										<span class="symbol-alternative">-</span>
-										<span x-text="t.ngg1"></span><span class="symbol">;</span>
-										<span x-text="t.ngg2"></span><span class="symbol">;</span>
-									</li>
+									<li><span class="symbol-alternative">-</span> <span x-text="t.ngg1"></span></li>
+									<li><span class="symbol-alternative">-</span> <span x-text="t.ngg2"></span></li>
+									<li><span class="symbol-alternative">-</span> <span x-text="t.ngg3"></span></li>
+									<li><span class="symbol-alternative">-</span> <span x-text="t.ngg4"></span></li>
+									<li><span class="symbol-alternative">-</span> <span x-text="t.ngg5"></span></li>
 								</ul>
 							</li>
-
 							<!-- Mindera / VRAI / Heat -->
 							<li>
 								<p class="experience-title">
@@ -200,7 +196,7 @@
 									-
 									<span class="role">Front-End</span>
 									-
-									<span class="time">2022/2023</span>
+									<span class="time">2022–2023</span>
 								</p>
 								<ul class="description">
 									<li>
@@ -215,13 +211,12 @@
 											Figma<span class="symbol">;</span>
 										</p>
 									</li>
-									<li>
-										<span class="symbol-alternative">-</span>
-										<span x-text="t.vrai1"></span><span class="symbol">;</span>
-									</li>
+									<li><span class="symbol-alternative">-</span> <span x-text="t.vrai1"></span></li>
+									<li><span class="symbol-alternative">-</span> <span x-text="t.vrai2"></span></li>
+									<li><span class="symbol-alternative">-</span> <span x-text="t.vrai3"></span></li>
+									<li><span class="symbol-alternative">-</span> <span x-text="t.vrai4"></span></li>
 								</ul>
 							</li>
-
 							<!-- Mindera / Mindera Gaming -->
 							<li>
 								<p class="experience-title">
@@ -229,7 +224,7 @@
 									-
 									<span class="role">Game Dev</span>
 									-
-									<span class="time">2020/2022</span>
+									<span class="time">2020–2022</span>
 								</p>
 								<ul class="description">
 									<li>
@@ -242,11 +237,10 @@
 											Scrum<span class="symbol">;</span>
 										</p>
 									</li>
-									<li>
-										<span class="symbol-alternative">-</span>
-										<span x-text="t.gaming1"></span><span class="symbol">;</span>
-										<span x-text="t.gaming2"></span><span class="symbol">;</span>
-									</li>
+									<li><span class="symbol-alternative">-</span> <span x-text="t.gaming1"></span></li>
+									<li><span class="symbol-alternative">-</span> <span x-text="t.gaming2"></span></li>
+									<li><span class="symbol-alternative">-</span> <span x-text="t.gaming3"></span></li>
+									<li><span class="symbol-alternative">-</span> <span x-text="t.gaming4"></span></li>
 								</ul>
 							</li>
 						</ul>
@@ -254,7 +248,6 @@
 							<span class="symbol">&lt;/</span><span class="title">Mindera</span><span class="symbol">&gt;</span>
 						</p>
 					</li>
-
 					<!-- PC Recover -->
 					<li>
 						<p class="experience-title">
@@ -265,19 +258,82 @@
 							<span class="time" x-text="t.hours"></span>
 						</p>
 						<ul class="description">
-							<li>
-								<span class="symbol-alternative">-</span>
-								<span x-text="t.pcRecover1"></span><span class="symbol">;</span>
-								<span x-text="t.pcRecover2"></span><span class="symbol">;</span>
-							</li>
+
+							<li><span class="symbol-alternative">-</span> <span x-text="t.pcRecover3"></span></li>
+							<li><span class="symbol-alternative">-</span> <span x-text="t.pcRecover1"></span></li>
+							<li><span class="symbol-alternative">-</span> <span x-text="t.pcRecover2"></span></li>
+						</ul>
+					</li>
+					<li>
+						<p class="experience-title"><span class="title">Hospital Pedro Hispano</span> - <span class="role"
+								x-text="t.hospitalRole"></span> - <span class="time">2018</span></p>
+						<ul class="description">
+							<li><span class="symbol-alternative">-</span> <span x-text="t.hospital1"></span></li>
 						</ul>
 					</li>
 				</ul>
 			</section>
-
+			<section class="volunteering">
+				<h2 class="heading-container"><span class="symbol">.</span><span class="heading"
+						x-text="t.volunteeringHeading"></span></h2>
+				<ul class="experience-list">
+					<li>
+						<p class="experience-title"><span class="title">Just a Change</span> – <span class="role"
+								x-text="t.volunteerCoordinator"></span> – <span class="time" x-text="t.current2026">2026–Present</span>
+						</p>
+						<ul class="description">
+							<li><span class="symbol-alternative">-</span> <span x-text="t.jac1"></span></li>
+							<li><span class="symbol-alternative">-</span> <span x-text="t.jac2"></span></li>
+							<li><span class="symbol-alternative">-</span> <span x-text="t.jac3"></span></li>
+						</ul>
+					</li>
+					<li>
+						<p class="experience-title"><span class="title" x-text="t.matosinhosVolunteer"></span> – <span class="time"
+								x-text="t.current2025">2025–Present</span></p>
+						<ul class="description">
+							<li><span class="symbol-alternative">-</span> <span x-text="t.matosinhosVolunteer1"></span></li>
+						</ul>
+					</li>
+					<li>
+						<p class="experience-title"><span class="title">Just a Change</span> - <span class="role"
+								x-text="t.jacVolunteer"></span> - <span class="time">2024</span></p>
+						<ul class="description">
+							<li><span class="symbol-alternative">-</span> <span x-text="t.jac4"></span></li>
+						</ul>
+					</li>
+				</ul>
+			</section>
 			<section class="education">
-				<h2 class="heading-container"><span class="symbol">.</span><span class="heading" x-text="t.education"></span></h2>
-				<ul>
+				<h2 class="heading-container"><span class="symbol">.</span><span class="heading" x-text="t.education"></span>
+				</h2>
+				<ul class="experience-list">
+					<li>
+						<p class="experience-title"><span class="title" x-text="t.nauTitle"></span> - <span
+								class="institution">NAU</span> - <span class="institution">2026</span></p>
+						<ul class="description">
+							<li>
+								<p class="skills"><span class="symbol-alternative">-</span> <span x-text="t.nauSkill1"></span><span
+										class="symbol">;</span> <span x-text="t.nauSkill2"></span><span class="symbol">;</span> <span
+										x-text="t.nauSkill3"></span><span class="symbol">;</span> <span x-text="t.nauSkill4"></span><span
+										class="symbol">;</span> <span x-text="t.nauSkill5"></span><span class="symbol">;</span> <span
+										x-text="t.nauSkill6"></span><span class="symbol">;</span></p>
+							</li>
+							<li><span class="symbol-alternative">-</span> <span x-text="t.nau1"></span></li>
+							<li><span class="symbol-alternative">-</span> <span x-text="t.nau2"></span></li>
+						</ul>
+					</li>
+					<li>
+						<p class="experience-title"><span class="title">Front-End 3.0</span> - <span class="institution">Mindera
+								Academy</span> - <span class="institution">2023</span></p>
+						<ul class="description">
+							<li>
+								<p class="skills"><span class="symbol-alternative">-</span> Module Federation<span
+										class="symbol">;</span> <span x-text="t.feSkill1"></span><span class="symbol">;</span> <span
+										x-text="t.feSkill2"></span><span class="symbol">;</span></p>
+							</li>
+							<li><span class="symbol-alternative">-</span> <span x-text="t.feCourse1"></span></li>
+						</ul>
+					</li>
 					<!-- Mindera School -->
 					<li>
 						<p class="experience-title">
@@ -285,7 +341,7 @@
 							-
 							<span class="institution">Mindera</span>
 							-
-							<span class="institution">2019/2020</span>
+							<span class="institution">2019–2020</span>
 						</p>
 						<ul class="description">
 							<li>
@@ -302,11 +358,10 @@
 							</li>
 							<li>
 								<span class="symbol-alternative">-</span>
-								<span x-text="t.fullStack1"></span><span class="symbol">;</span>
+								<span x-text="t.fullStack1"></span>
 							</li>
 						</ul>
 					</li>
-
 					<!-- ESAG -->
 					<li>
 						<p class="experience-title">
@@ -314,7 +369,7 @@
 							-
 							<span class="institution">ESAG</span>
 							-
-							<span class="institution">2013/2019</span>
+							<span class="institution">2016–2019</span>
 						</p>
 						<ul class="description">
 							<li>
@@ -324,19 +379,17 @@
 									Pascal/Lazarus<span class="symbol">;</span>
 									Visual Basic<span class="symbol">;</span>
 									Python<span class="symbol">;</span>
-									<span x-text="t.itTools"></span><span class="symbol">;</span>
 								</p>
 							</li>
 							<li>
 								<span class="symbol-alternative">-</span>
-								<span x-text="t.esag1"></span><span class="symbol">;</span>
+								<span x-text="t.esag1"></span>
 							</li>
 						</ul>
 					</li>
 				</ul>
 			</section>
 		</main>
-
 		<footer>
 			<p class="tag-cv-container">
 				<span class="symbol">&lt;/</span><span class="heading">CV</span><span class="symbol">&gt;</span>

@@ -25,6 +25,7 @@ li {
   font-family: "Source Code Pro", monospace;
   // font-family: "VT323", monospace; // Matrix font
   font-weight: 500;
+  line-height: 1.5;
   font-size: $space-m;
   color: $txt-main-color;
 }
@@ -133,10 +134,9 @@ body {
 
   div.container {
     margin: 0 auto;
-    padding: 0 $space-xs;
+    padding: $space-l $space-xl;
     display: flex;
     flex-direction: column;
-    // gap: $space-s;
     position: relative;
     // width: 794px; // width of a page (A4)
     // height: 1123px; // height of a page (A4)
@@ -192,6 +192,10 @@ body {
     main {
       flex: 1;
 
+      h2.heading-container {
+        margin-bottom: $space-s;
+      }
+
       h2.heading-container * {
         font-size: $space-l;
       }
@@ -199,7 +203,11 @@ body {
       div.columns {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: $space-m;
+        gap: $space-xl;
+      }
+
+      section {
+        margin-bottom: $space-s;
       }
 
       section.social {
@@ -208,6 +216,7 @@ body {
       }
 
       section.work-experience,
+      section.volunteering,
       section.education {
         p.experience-title * {
           font-size: $space-ml;
@@ -222,6 +231,12 @@ body {
         span.time,
         span.institution {
           color: $txt-heading-color;
+        }
+
+        ul.experience-list {
+          display: flex;
+          flex-direction: column;
+          gap: $space-s;
         }
 
         li {
