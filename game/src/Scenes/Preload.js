@@ -1,79 +1,54 @@
+import Phaser from "phaser";
 import ProgressBar from "../Components/ProgressBar";
-import GlobalConfigs from "../Configs";
 
-// -------- Imgs --------
-// -- Player --
-import PlayerIdle from "../Assets/Img/Sprites/Player/Idle/Idle.png";
-import PlayerJump from "../Assets/Img/Sprites/Player/Jump/Jump.png";
-import PlayerShip from "../Assets/Img/Sprites/Player/ShootUp/PlayerShip.png";
-import PlayerWalk from "../Assets/Img/Sprites/Player/Walk/Walk.png";
+const IMAGE_URLS = import.meta.glob(
+  [
+    "../Assets/Img/**/*.png",
+    "!**/PlatformerBundle/Tiles/*.png",
+    "!**/PlatformerBundle/Object/SignInfo.png",
+    "!**/PlatformerBundle/Object/SpriteSheet/*.png",
+  ],
+  { eager: true, import: "default" }
+);
 
-// -- Languages --
-import CSS3 from "../Assets/Img/Sprites/Languages/CSS3/CSS3.png";
-import Godot from "../Assets/Img/Sprites/Languages/Godot/Godot.png";
-import HTML5 from "../Assets/Img/Sprites/Languages/HTML5/HTML5.png";
-import JS from "../Assets/Img/Sprites/Languages/JS/JS.png";
-import Lazarus from "../Assets/Img/Sprites/Languages/Lazarus/Lazarus.png";
-import Pascal from "../Assets/Img/Sprites/Languages/Pascal/Pascal.png";
-import PascalZim from "../Assets/Img/Sprites/Languages/PascalZim/PascalZim.png";
-import PhaserLogo from "../Assets/Img/Sprites/Languages/Phaser/Phaser.png";
-import React from "../Assets/Img/Sprites/Languages/React/React.png";
-import SASS from "../Assets/Img/Sprites/Languages/SASS/SASS.png";
-import LangsSheet from "../Assets/Img/Sprites/Languages/SpriteSheet/Langs.png";
-import VisualBasic from "../Assets/Img/Sprites/Languages/VisualBasic/VisualBasic.png";
+const SHEET_32 = { frameWidth: 32, frameHeight: 32 };
+const LANGUAGES = ["CSS3", "Godot", "HTML5", "JS", "Lazarus", "Pascal", "PascalZim", "Phaser", "React", "SASS", "VisualBasic"];
+const objectImage = (key) => ({ key, path: `Sprites/PlatformerBundle/Object/${key}.png` });
 
-import Comando from "../Assets/Img/Sprites/Comando/Comando.png";
-import Web from "../Assets/Img/Sprites/Web/Web.png";
+const ASSETS = [
+  { key: "PlayerIdle", path: "Sprites/Player/Idle/Idle.png", frameConfig: { frameWidth: 38, frameHeight: 44 } },
+  { key: "PlayerJump", path: "Sprites/Player/Jump/Jump.png", frameConfig: { frameWidth: 38, frameHeight: 44 } },
+  { key: "PlayerWalk", path: "Sprites/Player/Walk/Walk.png", frameConfig: { frameWidth: 38, frameHeight: 46 } },
+  { key: "PlayerShip", path: "Sprites/Player/ShootUp/PlayerShip.png" },
+  ...LANGUAGES.map((key) => ({ key, path: `Sprites/Languages/${key}/${key}.png` })),
+  { key: "LangsSheet", path: "Sprites/Languages/SpriteSheet/Langs.png" },
+  { key: "Comando", path: "Sprites/Comando/Comando.png" },
+  { key: "Web", path: "Sprites/Web/Web.png" },
+  { key: "Duke", path: "Sprites/Enemy/Duke/Duke.png" },
+  { key: "DukeLeft", path: "Sprites/Enemy/Duke/DukeLeft.png" },
+  { key: "Sprite", path: "Sprites/Sprite.png" },
+  { key: "SquaresParticles", path: "Sprites/Particles/Quadrados.png", frameConfig: SHEET_32 },
+  ...["Bush1", "Bush2", "Bush3", "Bush4", "Cactus"].map(objectImage),
+  { key: "Castle", path: "Sprites/Castle/Castle.png" },
+  ...["Crate", "Mushroom1", "Mushroom2", "SignDirection", "Stone", "Tree1", "Tree2", "Tree3"].map(objectImage),
+  { key: "BackgroundForest", path: "Sprites/PlatformerBundle/BG/BG.png" },
+  { key: "Tiles", path: "Sprites/PlatformerBundle/Tiles/SpriteSheet/Tiles.png", frameConfig: { frameWidth: 128, frameHeight: 128 } },
+  { key: "SkyTiles", path: "Sprites/PlatformerBundle/Tiles/SpriteSheet/SkyTiles.png", frameConfig: { frameWidth: 128, frameHeight: 93 } },
+  { key: "StarsBackground", path: "UI/Background/StarsBackground.png" },
+  { key: "Button", path: "UI/Button/Button.png", frameConfig: { frameWidth: 250, frameHeight: 80 } },
+  { key: "Flags", path: "UI/Flags/Flags.png", frameConfig: SHEET_32 },
+  { key: "FullScreen", path: "UI/FullScreen/FullScreen.png", frameConfig: SHEET_32 },
+  { key: "Sound", path: "UI/Sound/Sound.png", frameConfig: SHEET_32 },
+  { key: "Settings", path: "UI/Settings/Settings.png", frameConfig: SHEET_32 },
+  { key: "ArrowKey", path: "UI/ArrowKey/ArrowKey.png", frameConfig: { frameWidth: 64, frameHeight: 64 } },
+  { key: "SpaceKey", path: "UI/SpaceKey/SpaceKey.png", frameConfig: { frameWidth: 128, frameHeight: 32 } },
+];
 
-// -- Enemy --
-import Duke from "../Assets/Img/Sprites/Enemy/Duke/Duke.png";
-import DukeLeft from "../Assets/Img/Sprites/Enemy/Duke/DukeLeft.png";
-
-// -- Sprite --
-import SquaresParticles from "../Assets/Img/Sprites/Particles/Quadrados.png";
-import Sprite from "../Assets/Img/Sprites/Sprite.png";
-
-// ---- Objects ----
-import Bush1 from "../Assets/Img/Sprites/PlatformerBundle/Object/Bush1.png";
-import Bush2 from "../Assets/Img/Sprites/PlatformerBundle/Object/Bush2.png";
-import Bush3 from "../Assets/Img/Sprites/PlatformerBundle/Object/Bush3.png";
-import Bush4 from "../Assets/Img/Sprites/PlatformerBundle/Object/Bush4.png";
-
-import Cactus from "../Assets/Img/Sprites/PlatformerBundle/Object/Cactus.png";
-
-import Castle from "../Assets/Img/Sprites/Castle/Castle.png";
-
-import Crate from "../Assets/Img/Sprites/PlatformerBundle/Object/Crate.png";
-
-import Mushroom1 from "../Assets/Img/Sprites/PlatformerBundle/Object/Mushroom1.png";
-import Mushroom2 from "../Assets/Img/Sprites/PlatformerBundle/Object/Mushroom2.png";
-
-import SignDirection from "../Assets/Img/Sprites/PlatformerBundle/Object/SignDirection.png";
-
-import Stone from "../Assets/Img/Sprites/PlatformerBundle/Object/Stone.png";
-
-import Tree1 from "../Assets/Img/Sprites/PlatformerBundle/Object/Tree1.png";
-import Tree2 from "../Assets/Img/Sprites/PlatformerBundle/Object/Tree2.png";
-import Tree3 from "../Assets/Img/Sprites/PlatformerBundle/Object/Tree3.png";
-
-// -- Background --
-import BGForest from "../Assets/Img/Sprites/PlatformerBundle/BG/BG.png";
-
-// -- Tiles (SpriteSheet) --
-import SkyTiles from "../Assets/Img/Sprites/PlatformerBundle/Tiles/SpriteSheet/SkyTiles.png";
-import Tiles from "../Assets/Img/Sprites/PlatformerBundle/Tiles/SpriteSheet/Tiles.png";
-
-// ---- UI ----
-import StarsBackground from "../Assets/Img/UI/Background/StarsBackground.png";
-import Button from "../Assets/Img/UI/Button/Button.png";
-import Flags from "../Assets/Img/UI/Flags/Flags.png";
-import FullScreen from "../Assets/Img/UI/FullScreen/FullScreen.png";
-import Settings from "../Assets/Img/UI/Settings/Settings.png";
-import Sound from "../Assets/Img/UI/Sound/Sound.png";
-
-// ArrowKey
-import ArrowKey from "../Assets/Img/UI/ArrowKey/ArrowKey.png";
-import SpaceKey from "../Assets/Img/UI/SpaceKey/SpaceKey.png";
+function imageUrl(path) {
+  const url = IMAGE_URLS[`../Assets/Img/${path}`];
+  if (!url) throw new Error(`Missing image asset: ${path}`);
+  return url;
+}
 
 export default class Preload extends Phaser.Scene {
   constructor() {
@@ -83,8 +58,7 @@ export default class Preload extends Phaser.Scene {
   preload() {
     const progressBar = new ProgressBar(this);
 
-    this.importSprites();
-    this.importUI();
+    this.importImages();
     this.importSounds();
 
     this.load.on("progress", (p) => progressBar.updateBar(p));
@@ -94,123 +68,42 @@ export default class Preload extends Phaser.Scene {
     });
   }
 
-  importSprites() {
-    // - Player
-    this.load.spritesheet("PlayerIdle", PlayerIdle, {
-      frameWidth: 38,
-      frameHeight: 44,
-    });
-    this.load.spritesheet("PlayerJump", PlayerJump, {
-      frameWidth: 38,
-      frameHeight: 44,
-    });
-    this.load.spritesheet("PlayerWalk", PlayerWalk, {
-      frameWidth: 38,
-      frameHeight: 46,
-    });
-    this.load.image("PlayerShip", PlayerShip);
-
-    // - Languages
-    this.load.image("CSS3", CSS3);
-    this.load.image("Godot", Godot);
-    this.load.image("HTML5", HTML5);
-    this.load.image("JS", JS);
-    this.load.image("Lazarus", Lazarus);
-    this.load.image("Pascal", Pascal);
-    this.load.image("PascalZim", PascalZim);
-    this.load.image("Phaser", PhaserLogo);
-    this.load.image("React", React);
-    this.load.image("SASS", SASS);
-    this.load.image("VisualBasic", VisualBasic);
-    this.load.image("LangsSheet", LangsSheet);
-
-    this.load.image("Comando", Comando);
-    this.load.image("Web", Web);
-
-    // - Enemy
-    this.load.image("Duke", Duke);
-    this.load.image("DukeLeft", DukeLeft);
-
-    this.load.image("Sprite", Sprite);
-    this.load.spritesheet("SquaresParticles", SquaresParticles, {
-      frameWidth: 32,
-      frameHeight: 32,
-    });
-
-    // Objects
-    this.load.image("Bush1", Bush1);
-    this.load.image("Bush2", Bush2);
-    this.load.image("Bush3", Bush3);
-    this.load.image("Bush4", Bush4);
-
-    this.load.image("Cactus", Cactus);
-    this.load.image("Castle", Castle);
-
-    this.load.image("Crate", Crate);
-
-    this.load.image("Mushroom1", Mushroom1);
-    this.load.image("Mushroom2", Mushroom2);
-
-    this.load.image("SignDirection", SignDirection);
-
-    this.load.image("Stone", Stone);
-
-    this.load.image("Tree1", Tree1);
-    this.load.image("Tree2", Tree2);
-    this.load.image("Tree3", Tree3);
-
-    // Tiles
-    this.load.image("BackgroundForest", BGForest);
-
-    this.load.spritesheet("Tiles", Tiles, {
-      frameWidth: 128,
-      frameHeight: 128,
-    });
-    this.load.spritesheet("SkyTiles", SkyTiles, {
-      frameWidth: 128,
-      frameHeight: 93,
-    });
-  }
-
-  importUI() {
-    this.load.image("StarsBackground", StarsBackground);
-
-    this.load.spritesheet("Button", Button, {
-      frameWidth: 250,
-      frameHeight: 80,
-    });
-    this.load.spritesheet("Flags", Flags, { frameWidth: 32, frameHeight: 32 });
-    this.load.spritesheet("FullScreen", FullScreen, {
-      frameWidth: 32,
-      frameHeight: 32,
-    });
-    this.load.spritesheet("Sound", Sound, { frameWidth: 32, frameHeight: 32 });
-    this.load.spritesheet("Settings", Settings, {
-      frameWidth: 32,
-      frameHeight: 32,
-    });
-
-    this.load.spritesheet("ArrowKey", ArrowKey, {
-      frameWidth: 64,
-      frameHeight: 64,
-    });
-    this.load.spritesheet("SpaceKey", SpaceKey, {
-      frameWidth: 128,
-      frameHeight: 32,
-    });
+  importImages() {
+    for (const { key, path, frameConfig } of ASSETS) {
+      if (frameConfig) this.load.spritesheet(key, imageUrl(path), { ...frameConfig });
+      else this.load.image(key, imageUrl(path));
+    }
   }
 
   importSounds() {}
 
-  create() {
-    if (!GlobalConfigs.debug) this.scene.start("Start");
-    else {
-      this.scene.start("Start");
-      // this.scene.start("Options");
-      // this.scene.start("Pascal");
-      // this.scene.start("Web");
-      // this.scene.start("SnakeAll");
-      // this.scene.start("Gaming");
+  // Global animations, created once (Platform Player in the Options and Pascal scenes)
+  createAnimations() {
+    const playerAnimations = [
+      { key: "PlayerIdle", frameRate: 2 },
+      { key: "PlayerJump", frameRate: 4 },
+      { key: "PlayerWalk", frameRate: 4 },
+    ];
+
+    for (const { key, frameRate } of playerAnimations) {
+      this.anims.create({
+        key,
+        frames: this.anims.generateFrameNumbers(key),
+        defaultTextureKey: key,
+        frameRate,
+        repeat: -1,
+      });
     }
+  }
+
+  create() {
+    this.createAnimations();
+
+    this.scene.start("Start");
+    // this.scene.start("Options");
+    // this.scene.start("Pascal");
+    // this.scene.start("Web");
+    // this.scene.start("SnakeAll");
+    // this.scene.start("Gaming");
   }
 }

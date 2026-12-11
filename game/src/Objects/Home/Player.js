@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import GlobalConfigs from '../../Configs';
 
 export default class Player extends Phaser.Physics.Arcade.Sprite {

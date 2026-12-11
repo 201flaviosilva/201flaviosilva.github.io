@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import GlobalConfigs from "../Configs";
 import LangManager from "../Lang/LangManager";
 
@@ -34,13 +35,13 @@ export default class Options extends Phaser.Scene {
 		const { width, height, middleWidth, middleHeight } = GlobalConfigs.screen;
 
 		// -- Background
-		const background = this.add.image(middleWidth, middleHeight, "BackgroundForest").setScale(1.3, 1);
+		this.add.image(middleWidth, middleHeight, "BackgroundForest").setScale(1.3, 1);
 
 		{	// -- Floor
 			this.tilesGroup = this.physics.add.staticGroup({ classType: Tiles, });
 			const grassNumber = width / 128;
 			for (let i = 0; i < grassNumber; i++) {
-				const g = this.tilesGroup.get(128 * i + 64, height, 1);
+				this.tilesGroup.get(128 * i + 64, height, 1);
 			}
 		}
 
@@ -51,14 +52,14 @@ export default class Options extends Phaser.Scene {
 			const signDirectionStart = new DirectionSign(this, width - x, y, LangManager.getText("start"));
 			signDirectionStart.changeDepth(1);
 
-			const tree1 = this.add.image(middleWidth, height - 86, "Tree1");
-			const tree2 = this.add.image(width * 0.25, height - 86, "Tree1");
-			const tree3 = this.add.image(width * 0.75, height - 86, "Tree1");
+			this.add.image(middleWidth, height - 86, "Tree1");
+			this.add.image(width * 0.25, height - 86, "Tree1");
+			this.add.image(width * 0.75, height - 86, "Tree1");
 		}
 	}
 
 	createUI() {
-		const { width, height, middleWidth, middleHeight } = GlobalConfigs.screen;
+		const { width, height, middleWidth } = GlobalConfigs.screen;
 		this.optionsGroup = this.physics.add.staticGroup({
 			classType: OptionsButton,
 			runChildUpdate: true,
@@ -112,12 +113,12 @@ export default class Options extends Phaser.Scene {
 		}
 
 		{ // Title
-			const title = new AnimateTitle(this, middleWidth, 100, LangManager.getText("options"));
+			new AnimateTitle(this, middleWidth, 100, LangManager.getText("options"));
 		}
 	}
 
 	createPlayer() {
-		const { width, height, middleWidth, middleHeight } = GlobalConfigs.screen;
+		const { middleWidth, middleHeight } = GlobalConfigs.screen;
 		this.playersGroup = this.physics.add.group({
 			classType: Player,
 			collideWorldBounds: true,

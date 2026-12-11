@@ -12,17 +12,15 @@
   },
   "main": "src/index.js",
   "scripts": {
-    "clear": "node scripts/clear.js",
-    "start": "vite --config vite.config.js",
-    "build": "npm run clear && vite build",
+    "start": "vite --host 127.0.0.1",
+    "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "phaser": "3.55.2",
-    "utilidades": "^1.4.1"
+    "phaser": "^4.2.1"
   },
   "devDependencies": {
-    "vite": "^5.4.20"
+    "vite": "^8.4.2"
   },
   "keywords": [],
   "repository": {

@@ -1,7 +1,9 @@
+import Phaser from "phaser";
 import GlobalConfigs from "../../Configs";
 
 import Shoot from "./Shoot";
 
+// Animations "PlayerIdle", "PlayerJump" and "PlayerWalk" are created once, in the Preload scene
 export default class Player extends Phaser.Physics.Arcade.Sprite {
 	constructor(scene, x, y) {
 		super(scene, x, y, "PlayerIdle");
@@ -21,36 +23,9 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
 		});
 	}
 
-	createAnimations() {
-		this.scene.anims.create({
-			key: "PlayerIdle",
-			frames: this.scene.anims.generateFrameNumbers("PlayerIdle"),
-			defaultTextureKey: "PlayerIdle",
-			frameRate: 2,
-			repeat: -1,
-		});
-
-		this.scene.anims.create({
-			key: "PlayerJump",
-			frames: this.scene.anims.generateFrameNumbers("PlayerJump"),
-			defaultTextureKey: "PlayerJump",
-			frameRate: 4,
-			repeat: -1,
-		});
-
-		this.scene.anims.create({
-			key: "PlayerWalk",
-			frames: this.scene.anims.generateFrameNumbers("PlayerWalk"),
-			defaultTextureKey: "PlayerWalk",
-			frameRate: 4,
-			repeat: -1,
-		});
-	}
-
 	generate() {
-		this.createAnimations();
-		this.scene.anims.play("PlayerJump", this);
-		this.setZ(10);
+		this.play("PlayerJump");
+		this.setDepth(10);
 	}
 
 	update(time) {
@@ -64,20 +39,20 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
 		if (keys.left1.isDown || keys.left2.isDown) {
 			this.setVelocityX(-velocity);
 			this.setFlipX(true);
-			if (this.body.onFloor() && this.anims.currentAnim.key !== "PlayerWalk") this.scene.anims.play("PlayerWalk", this);
+			if (this.body.onFloor()) this.play("PlayerWalk", true);
 		} else if (keys.right1.isDown || keys.right2.isDown) {
 			this.setVelocityX(velocity);
 			this.setFlipX(false);
-			if (this.body.onFloor() && this.anims.currentAnim.key !== "PlayerWalk") this.scene.anims.play("PlayerWalk", this);
+			if (this.body.onFloor()) this.play("PlayerWalk", true);
 		} else {
 			this.setVelocityX(0);
-			if (this.body.onFloor() && this.anims.currentAnim.key !== "PlayerIdle") this.scene.anims.play("PlayerIdle", this);
+			if (this.body.onFloor()) this.play("PlayerIdle", true);
 		}
 
 		// Move Y
 		if ((keys.jump1.isDown || keys.jump2.isDown) && this.body.onFloor()) {
 			this.setVelocityY(-jumpForce);
-			if (this.anims.currentAnim.key !== "PlayerJump") this.scene.anims.play("PlayerJump", this);
+			this.play("PlayerJump", true);
 		} else if (keys.down1.isDown || keys.down2.isDown) this.setVelocityY(jumpForce);
 
 		if (keys.shoot.isDown && shootType && lastShoot < time) {

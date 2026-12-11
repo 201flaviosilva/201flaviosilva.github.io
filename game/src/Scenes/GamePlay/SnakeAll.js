@@ -1,11 +1,12 @@
-import { Maths, randomNumber } from "utilidades";
+import Phaser from "phaser";
+import { createScoreParticles } from "../../Objects/Common/Particles";
 
 import GlobalConfigs from "../../Configs";
 import LangManager from "../../Lang/LangManager";
 
 import Button from "../../Components/Button";
 import DebugFPS from "../../Components/DebugFPS";
-import EventSystem, { EVENTS_NAMES } from "../../Objects/Common/EventSystem";
+import EventSystem, { EVENTS_NAMES, listenUntilShutdown } from "../../Objects/Common/EventSystem";
 
 import { TextStyle } from "../../Theme";
 
@@ -13,7 +14,6 @@ import UpdateScoreLabel from "../../Objects/Common/UpdateScoreLabel";
 import Apple from "../../Objects/Snake/Apple";
 import Player from "../../Objects/Snake/Player";
 
-const { range } = Maths;
 const APPLES_NAMES = GlobalConfigs.snakeSprites;
 
 export default class SnakeAll extends Phaser.Scene {
@@ -69,18 +69,14 @@ export default class SnakeAll extends Phaser.Scene {
       loop: true,
     });
 
-    EventSystem.removeListener(EVENTS_NAMES.gameOver);
-    EventSystem.on(EVENTS_NAMES.gameOver, (value) => {
+    listenUntilShutdown(this, EventSystem, EVENTS_NAMES.gameOver, () => {
       this.isAlive = false;
       this.player.isAlive = false;
       this.newAppleTimer.paused = true;
       this.tweens.pauseAll();
     });
 
-    EventSystem.removeListener(EVENTS_NAMES.restartGame);
-    EventSystem.on(EVENTS_NAMES.restartGame, (value) => {
-      this.scene.restart();
-    });
+    listenUntilShutdown(this, EventSystem, EVENTS_NAMES.restartGame, () => this.scene.restart());
   }
 
   newApple() {
@@ -106,7 +102,7 @@ export default class SnakeAll extends Phaser.Scene {
       this,
       x,
       y,
-      APPLES_NAMES[Phaser.Math.Between(0, APPLES_NAMES.length - 1)]
+      Phaser.Utils.Array.GetRandom(APPLES_NAMES)
     );
     this.apples.push(apple);
   }
@@ -116,27 +112,21 @@ export default class SnakeAll extends Phaser.Scene {
 
     this.player.update(time);
 
-    this.apples.forEach((apple) => {
-      if (
-        this.player.head.x === apple.x &&
-        this.player.head.y === apple.y &&
-        apple.isAlive
-      ) {
-        if (apple.isWall) {
-          EventSystem.emit(EVENTS_NAMES.gameOver);
-          apple.setDepth(100000);
-          return;
-        }
-        this.player.grow(apple.spriteName);
-        apple.kill();
-        EventSystem.emit(
-          EVENTS_NAMES.increaseScore,
-          1,
-          apple,
-          apple.spriteName
-        );
-      }
-    });
+    const { x, y } = this.player.head;
+    const index = this.apples.findIndex((apple) => apple.x === x && apple.y === y);
+    if (index === -1) return;
+
+    const apple = this.apples[index];
+    if (apple.isWall) {
+      EventSystem.emit(EVENTS_NAMES.gameOver);
+      apple.setDepth(100000);
+      return;
+    }
+
+    this.apples.splice(index, 1);
+    this.player.grow(apple.spriteName);
+    EventSystem.emit(EVENTS_NAMES.increaseScore, 1, { x: apple.x, y: apple.y }, apple.spriteName);
+    apple.kill();
   }
 }
 
@@ -183,34 +173,16 @@ export class SnakeAllUI extends Phaser.Scene {
       },
     }).changeVisibility(false);
 
-    const SQUARES_PARTICLES = this.add.particles("SquaresParticles");
-    this.scoreParticles = SQUARES_PARTICLES.createEmitter({
-      frame: range(0, 9),
-      x: this.scoreLabel.x,
-      y: this.scoreLabel.y,
-      quantity: 64,
-      frequency: -1,
-      scale: { start: 0.75, end: 0 },
-      alpha: { start: 0.75, end: 0 },
-      angle: { start: 0, end: 360, steps: 64 },
-      rotate: { start: randomNumber(-360, 360), end: randomNumber(-360, 360) },
-      speed: { min: 500, max: 750 },
-      lifespan: 1000,
-    });
+    this.scoreParticles = createScoreParticles(this, this.scoreLabel.x, this.scoreLabel.y);
 
     // Events
-    EventSystem.on(EVENTS_NAMES.gameOver, (value) =>
+    listenUntilShutdown(this, EventSystem, EVENTS_NAMES.gameOver, () =>
       this.restartButton.changeVisibility(true)
     );
 
-    EventSystem.removeListener(EVENTS_NAMES.increaseScore);
-    EventSystem.on(
-      EVENTS_NAMES.increaseScore,
-      this.createNewScoreLabel.bind(this)
-    );
+    listenUntilShutdown(this, EventSystem, EVENTS_NAMES.increaseScore, this.createNewScoreLabel);
 
-    EventSystem.removeListener(EVENTS_NAMES.updateScore);
-    EventSystem.on(EVENTS_NAMES.updateScore, (score) => {
+    listenUntilShutdown(this, EventSystem, EVENTS_NAMES.updateScore, (score) => {
       this.scoreParticles.explode();
       this.score += score;
       this.scoreLabel.setText(this.score);

@@ -1,14 +1,7 @@
+import Phaser from "phaser";
 export default class Button extends Phaser.GameObjects.Sprite {
 	constructor(scene, config) {
-		// check if config contains a scene
-		if (!scene) {
-			console.error("Missing scene!");
-			return;
-		}
-
-		config.key = config.key || "Button";
-
-		if (!config.up) config.up = 0;
+		config = { key: "Button", up: 0, ...config };
 		if (config.down < 0) config.down = config.up;
 		if (config.over < 0) config.over = config.up;
 
@@ -31,23 +24,23 @@ export default class Button extends Phaser.GameObjects.Sprite {
 
 	changeVisibility(isVisible = true) {
 		this.setVisible(isVisible);
-		this.label && this.label.setVisible(isVisible);
+		this.label?.setVisible(isVisible);
 		return this;
 	}
 
 	_onDown() {
 		this.setFrame(this.config.down);
-		this.config.downCallback && this.config.downCallback();
+		this.config.downCallback?.();
 	}
 
 	_onOver() {
 		this.setFrame(this.config.over);
-		this.config.overCallback && this.config.overCallback();
+		this.config.overCallback?.();
 	}
 
 	_onUp() {
 		this.setFrame(this.config.up);
-		this.config.upCallback && this.config.upCallback();
+		this.config.upCallback?.();
 	}
 
 	_onOut() {
@@ -55,7 +48,7 @@ export default class Button extends Phaser.GameObjects.Sprite {
 	}
 
 	kill() {
-		this.label && this.label.destroy();
+		this.label?.destroy();
 		this.destroy();
 	}
 }

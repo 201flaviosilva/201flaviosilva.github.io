@@ -1,17 +1,13 @@
-import { Maths } from "utilidades";
+import { SQUARES_FRAMES } from "../Common/Particles";
+import { getSharedEmitter } from "../Common/SharedEmitters";
 
-const { range } = Maths;
+export const PLAYER_EXPLOSION_QUANTITY = 50;
 
-// Player
 export function generatePlayerParticles(scene, player) {
-  const SQUARES_PARTICLES = scene.add.particles("SquaresParticles");
-
   // Explosion
-  const explosionEmitter = SQUARES_PARTICLES.createEmitter({
-    x: 0,
-    y: 0,
-    frame: range(0, 9),
-    quantity: 50,
+  const explosionEmitter = scene.add.particles(0, 0, "SquaresParticles", {
+    frame: SQUARES_FRAMES,
+    quantity: PLAYER_EXPLOSION_QUANTITY,
     frequency: -1,
     scale: { start: 1, end: 0 },
     alpha: { start: 1, end: 0 },
@@ -21,9 +17,9 @@ export function generatePlayerParticles(scene, player) {
   });
 
   // Move Player Ship
-  const moveEmitter = SQUARES_PARTICLES.createEmitter({
+  const moveEmitter = scene.add.particles(0, 0, "SquaresParticles", {
     follow: player,
-    frame: range(0, 9),
+    frame: SQUARES_FRAMES,
     quantity: 1,
     speedX: { min: -100, max: 100 },
     speedY: { min: -20, max: 20 },
@@ -33,23 +29,11 @@ export function generatePlayerParticles(scene, player) {
     lifespan: { min: 100, max: 500 },
   });
 
-  return { SQUARES_PARTICLES, explosionEmitter, moveEmitter };
+  return { explosionEmitter, moveEmitter };
 }
 
-// Player Shoot
-export function generatePlayerShootParticles(
-  scene,
-  shoot,
-  sprite,
-  x = 0,
-  y = 0
-) {
-  const moveParticles = scene.add.particles(sprite);
-
-  const moveParticlesEmitter = moveParticles.createEmitter({
-    x,
-    y,
-    follow: shoot,
+export function getShootTrailEmitter(scene, sprite) {
+  return getSharedEmitter(scene, `gamingShootTrail:${sprite}`, sprite, {
     quantity: 1,
     speedX: { min: -100, max: 100 },
     speedY: { min: 100, max: 250 },
@@ -57,6 +41,4 @@ export function generatePlayerShootParticles(
     alpha: { start: 0.5, end: 0 },
     lifespan: { min: 100, max: 500 },
   });
-
-  return { moveParticles, moveParticlesEmitter };
 }

@@ -1,83 +1,74 @@
-import { generatePlayerShootParticles } from "./Particles";
+import Phaser from "phaser";
+
+import {
+  SHOOT_EXPLOSION_QUANTITY,
+  getShootExplosionEmitter,
+  getShootTrailEmitter,
+} from "./Particles";
 
 export class Shoot extends Phaser.Physics.Arcade.Sprite {
-	constructor(scene, x, y, sprite) {
-		super(scene, x, y, sprite);
-		scene.physics.add.existing(this);
+  constructor(scene, x, y, sprite) {
+    super(scene, x, y, sprite);
+    scene.physics.add.existing(this);
 
-		this.speed = 400;
+    this.speed = 400;
+    this.setDepth(1);
+  }
 
-		this.setPosition(x, y);
-		this.setDepth(1);
+  spawn(x, y, sprite) {
+    // A recycled shoot may carry another sprite: the body must match this texture, like a freshly created one
+    this.setTexture(sprite);
+    this.setScale(1);
+    this.body.setSize(this.frame.realWidth, this.frame.realHeight);
+    this.enableBody(true, x, y, true, true);
+    this.isDying = false;
 
-		this.initialAnimation = scene.tweens.add({
-			targets: this,
-			ease: "Power4",
-			duration: 500,
-			scale: { from: 1, to: 0.5, },
-			onUpdate: () => this.refreshBody(),
-		});
+    this.initialAnimation = this.scene.tweens.add({
+      targets: this,
+      ease: "Power4",
+      duration: 500,
+      scale: { from: 1, to: 0.5 },
+      onUpdate: () => this.refreshBody(),
+    });
 
-		// Particles
-		const { moveParticles, moveParticlesEmitter, explosionParticles, explosionParticlesEmitter } = generatePlayerShootParticles(scene, this, sprite, x, y);
-		this.moveParticles = moveParticles;
-		this.moveParticlesEmitter = moveParticlesEmitter;
+    this.trailEmitter = getShootTrailEmitter(this.scene, sprite);
+    this.explosionEmitter = getShootExplosionEmitter(this.scene, sprite);
+    this.particlesExplode();
 
-		this.explosionParticles = explosionParticles;
-		this.explosionParticlesEmitter = explosionParticlesEmitter;
-		this.explosionParticlesEmitter.explode();
+    this.setVelocityX(this.speed);
+  }
 
-		// (Kill) Timer
-		this.killTimer = scene.time.addEvent({
-			delay: 500,
-			callback: () => {
-				this.explosionParticlesEmitter.stop();
-				this.explosionParticles.destroy();
-				this.killTimer.remove();
-				this.destroy();
-			},
-			callbackScope: this,
-			loop: false,
-			repeat: 0,
-			paused: true,
-		});
-	}
+  particlesExplode() {
+    this.explosionEmitter.explode(SHOOT_EXPLOSION_QUANTITY, this.x, this.y);
+  }
 
-	particlesExplode() {
-		this.explosionParticlesEmitter.explode();
-	}
+  preUpdate() {
+    if (this.isDying) return;
 
-	preUpdate() {
-		if (this.scene.scale.width < this.x) this.kill();
-	}
+    this.trailEmitter.emitParticleAt(this.x, this.y, 1);
 
-	kill() {
-		this.setVisible(false);
-		this.disableBody();
+    if (this.scene.scale.width < this.x) this.kill();
+  }
 
-		this.moveParticlesEmitter.stop();
-		this.moveParticles.destroy();
-		this.initialAnimation.stop();
+  kill() {
+    if (this.isDying) return;
+    this.isDying = true;
 
-		this.particlesExplode();
-		this.killTimer.paused = false;
-	}
+    if (this.initialAnimation.isPlaying()) this.initialAnimation.stop();
+
+    this.particlesExplode();
+    this.disableBody(true, true);
+  }
 }
 
 export default class ShootGroup extends Phaser.Physics.Arcade.Group {
-	constructor(world, scene) {
-		const config = {
-			classType: Shoot,
-			runChildUpdate: true,
-		};
-		super(world, scene, config);
-	}
+  constructor(world, scene) {
+    super(world, scene, { classType: Shoot, runChildUpdate: true });
+  }
 
-	getNewShoot(x = 0, y = 0, sprite = "HTML5") {
-		const s = this.get(x, y, sprite);
-		if (s) {
-			s.setVelocityX(400);
-			return s;
-		}
-	}
+  getNewShoot(x = 0, y = 0, sprite = "HTML5") {
+    const shoot = this.get(x, y, sprite);
+    shoot?.spawn(x, y, sprite);
+    return shoot;
+  }
 }
