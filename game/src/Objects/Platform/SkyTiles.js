@@ -1,4 +1,4 @@
-import GlobalConfigs from '../../Configs';
+import Phaser from "phaser";
 
 export default class SkyTiles extends Phaser.Physics.Arcade.Sprite {
 	constructor(scene, x, y, frame = 1) {

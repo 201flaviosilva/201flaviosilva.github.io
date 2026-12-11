@@ -1,4 +1,5 @@
-import { Maths, randomNumber } from "utilidades";
+import Phaser from "phaser";
+import { createScoreParticles } from "../../Objects/Common/Particles";
 
 import GlobalConfigs from "../../Configs";
 import LangManager from "../../Lang/LangManager";
@@ -11,8 +12,8 @@ import EnemyGroup from "../../Objects/ShootUp/Enemy";
 import EnemyShootGroup from "../../Objects/ShootUp/EnemyShoot";
 import Player from "../../Objects/ShootUp/Player";
 import { TextStyle } from "../../Theme";
+import { listenUntilShutdown } from "../../Objects/Common/EventSystem";
 
-const { range } = Maths;
 const EVENTS_NAMES = {
   updateScore: "updateScore",
   scoreCollision: "scoreCollision",
@@ -27,7 +28,7 @@ export default class Web extends Phaser.Scene {
 
   create() {
     // Background
-    const background = new StarsBackground(this);
+    new StarsBackground(this);
 
     // UI
     this.scene.launch("WebUI");
@@ -103,7 +104,7 @@ export default class Web extends Phaser.Scene {
   }
 
   createPlayer() {
-    const { width, height, middleWidth, middleHeight } = GlobalConfigs.screen;
+    const { middleWidth, middleHeight } = GlobalConfigs.screen;
 
     // Create Player
     this.playersGroup = this.physics.add.group({
@@ -153,27 +154,14 @@ export class WebUI extends Phaser.Scene {
       },
     }).setScale(0.25);
 
-    const SQUARES_PARTICLES = this.add.particles("SquaresParticles");
-    this.scoreParticles = SQUARES_PARTICLES.createEmitter({
-      frame: range(0, 9),
-      x: this.scoreLabel.x,
-      y: this.scoreLabel.y,
-      quantity: 64,
-      frequency: -1,
-      scale: { start: 0.75, end: 0 },
-      alpha: { start: 0.75, end: 0 },
-      angle: { start: 0, end: 360, steps: 64 },
-      rotate: { start: randomNumber(-360, 360), end: randomNumber(-360, 360) },
-      speed: { min: 500, max: 750 },
-      lifespan: 1000,
-    });
+    this.scoreParticles = createScoreParticles(this, this.scoreLabel.x, this.scoreLabel.y);
 
     // Update Score
-    EventSystem.on(EVENTS_NAMES.scoreCollision, (score, { x, y }) => {
+    listenUntilShutdown(this, EventSystem, EVENTS_NAMES.scoreCollision, (score, { x, y }) => {
       const updateScoreLabel = new UpdateScoreLabel(this, x, y, score);
       updateScoreLabel.animate(this.scoreLabel);
     });
-    EventSystem.on(EVENTS_NAMES.updateScore, (score, color) => {
+    listenUntilShutdown(this, EventSystem, EVENTS_NAMES.updateScore, (score, color) => {
       this.scoreParticles.explode();
       this.score += score;
       this.scoreLabel.setText(this.score);

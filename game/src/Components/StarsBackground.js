@@ -1,7 +1,6 @@
-import { Maths } from "utilidades";
+import Phaser from "phaser";
+import { SQUARES_FRAMES } from "../Objects/Common/Particles";
 import GlobalConfigs from "../Configs";
-
-const { range } = Maths;
 
 export default class StarsBackground extends Phaser.GameObjects.TileSprite {
   constructor(scene, xSpeed = -15000, ySpeed = 100, rotationSpeed = 0.00001) {
@@ -24,9 +23,8 @@ export default class StarsBackground extends Phaser.GameObjects.TileSprite {
     this.setAlpha(0.75);
     this.setDepth(-1);
 
-    const particles = scene.add.particles("SquaresParticles");
-    particles.createEmitter({
-      frame: range(0, 9),
+    scene.add.particles(0, 0, "SquaresParticles", {
+      frame: SQUARES_FRAMES,
       x: scene.scale.width,
       y: { min: 0, max: scene.scale.height },
       lifespan: 10000,

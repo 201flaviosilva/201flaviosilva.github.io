@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import LangManager from "../Lang/LangManager";
 import { TextStyle } from "../Theme";
 

@@ -6,10 +6,14 @@ const GlobalConfigs = {
   screen: {
     width: 1280,
     height: 720, // 16:9 // https://calculateaspectratio.com
-    middleWidth: 0,
-    middleHeight: 0,
+    get middleWidth() {
+      return this.width / 2;
+    },
+    get middleHeight() {
+      return this.height / 2;
+    },
   },
-  debug: debugParam == "false" || debugParam == undefined ? false : true,
+  debug: debugParam !== null && debugParam !== "false",
   language: "en",
   snakeTileSize: 32,
   snakeSprites: [
@@ -76,7 +80,5 @@ const GlobalConfigs = {
   },
 };
 
-GlobalConfigs.screen.middleWidth = GlobalConfigs.screen.width / 2;
-GlobalConfigs.screen.middleHeight = GlobalConfigs.screen.height / 2;
 
 export default GlobalConfigs;

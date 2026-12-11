@@ -1,4 +1,5 @@
-import { Maths, randomNumber } from "utilidades";
+import Phaser from "phaser";
+import { createScoreParticles } from "../../Objects/Common/Particles";
 
 import GlobalConfigs from "../../Configs";
 import LangManager from "../../Lang/LangManager";
@@ -9,19 +10,13 @@ import UpdateScoreLabel from "../../Objects/Common/UpdateScoreLabel";
 
 import { TextStyle } from "../../Theme";
 
-import EventSystem, { EVENTS_NAMES } from "../../Objects/Common/EventSystem";
+import EventSystem, { EVENTS_NAMES, listenUntilShutdown } from "../../Objects/Common/EventSystem";
 import EnemyGroup from "../../Objects/Gaming/Enemy";
 import Player from "../../Objects/Gaming/Player";
-
-const { range } = Maths;
 
 export default class Gaming extends Phaser.Scene {
   constructor() {
     super({ key: "Gaming" });
-  }
-
-  init() {
-    EventSystem.removeListener(EVENTS_NAMES.restartGame);
   }
 
   create() {
@@ -44,8 +39,7 @@ export default class Gaming extends Phaser.Scene {
       this.add.zone(0, middleHeight),
       this.add.zone(width, middleHeight),
     ];
-    for (let i = 0; i < triggers.length; i++) {
-      const t = triggers[i];
+    for (const t of triggers) {
       t.setSize(10, height);
       this.physics.world.enable(t);
       t.body.setAllowGravity(false);
@@ -62,7 +56,7 @@ export default class Gaming extends Phaser.Scene {
       (t, e) => {
         this.enemiesGroup.setVelocityX(e.body.velocity.x * -1);
         this.enemiesGroup.getChildren().forEach((e) => {
-          const marginOnCollision = Number(e.body.velocity.x > 0) ? 1 : -1;
+          const marginOnCollision = e.body.velocity.x > 0 ? 1 : -1;
           e.setPosition(e.x + marginOnCollision, e.y + 10);
         });
       },
@@ -79,7 +73,7 @@ export default class Gaming extends Phaser.Scene {
           EventSystem.emit(
             EVENTS_NAMES.increaseScore,
             1,
-            { ...enemy },
+            { x: enemy.x, y: enemy.y },
             enemy.type
           );
           enemy.kill();
@@ -102,9 +96,7 @@ export default class Gaming extends Phaser.Scene {
       this.tweens.pauseAll();
     });
 
-    EventSystem.on(EVENTS_NAMES.restartGame, () => {
-      this.scene.restart();
-    });
+    listenUntilShutdown(this, EventSystem, EVENTS_NAMES.restartGame, () => this.scene.restart());
   }
 }
 
@@ -151,35 +143,16 @@ export class GamingUI extends Phaser.Scene {
       },
     }).changeVisibility(false);
 
-    const SQUARES_PARTICLES = this.add.particles("SquaresParticles");
-    this.scoreParticles = SQUARES_PARTICLES.createEmitter({
-      frame: range(0, 9),
-      x: this.scoreLabel.x,
-      y: this.scoreLabel.y,
-      quantity: 64,
-      frequency: -1,
-      scale: { start: 0.75, end: 0 },
-      alpha: { start: 0.75, end: 0 },
-      angle: { start: 0, end: 360, steps: 64 },
-      rotate: { start: randomNumber(-360, 360), end: randomNumber(-360, 360) },
-      speed: { min: 500, max: 750 },
-      lifespan: 1000,
-    });
+    this.scoreParticles = createScoreParticles(this, this.scoreLabel.x, this.scoreLabel.y);
 
     // Events
-    EventSystem.removeListener(EVENTS_NAMES.gameOver);
-    EventSystem.on(EVENTS_NAMES.gameOver, (value) =>
+    listenUntilShutdown(this, EventSystem, EVENTS_NAMES.gameOver, () =>
       this.restartButton.changeVisibility(true)
     );
 
-    EventSystem.removeListener(EVENTS_NAMES.increaseScore);
-    EventSystem.on(
-      EVENTS_NAMES.increaseScore,
-      this.createNewScoreLabel.bind(this)
-    );
+    listenUntilShutdown(this, EventSystem, EVENTS_NAMES.increaseScore, this.createNewScoreLabel);
 
-    EventSystem.removeListener(EVENTS_NAMES.updateScore);
-    EventSystem.on(EVENTS_NAMES.updateScore, (score) => {
+    listenUntilShutdown(this, EventSystem, EVENTS_NAMES.updateScore, (score) => {
       this.scoreParticles.explode();
       this.score += score;
       this.scoreLabel.setText(this.score);

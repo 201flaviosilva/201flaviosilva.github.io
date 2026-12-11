@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 export default class CratePower extends Phaser.Physics.Arcade.Sprite {
 	constructor(scene, x, y, powerType) {
 		super(scene, x, y, "Crate");

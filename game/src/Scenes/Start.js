@@ -1,4 +1,6 @@
+import Phaser from "phaser";
 import GlobalConfigs from "../Configs";
+import { TextStyle } from "../Theme";
 
 import AnimateTitle from "../Components/AnimatedTitle";
 import StarsBackground from "../Components/StarsBackground";
@@ -15,22 +17,29 @@ export default class Start extends Phaser.Scene {
     const { android, iOS, iPad, iPhone, windowsPhone } =
       this.sys.game.device.os;
     this.isMobile = android || iOS || iPad || iPhone || windowsPhone;
-
-    if (this.isMobile)
-      this.pushNotification(
-        "This game is currently not available on mobile devices."
-      );
   }
 
   create() {
-    const { width, height, middleWidth, middleHeight } = GlobalConfigs.screen;
+    const { height, middleWidth, middleHeight } = GlobalConfigs.screen;
     this.input.keyboard.removeAllListeners();
 
     // Background
-    const background = new StarsBackground(this);
+    new StarsBackground(this);
 
     // Title
-    const title = new AnimateTitle(this, middleWidth, 100, "201flaviosilva");
+    new AnimateTitle(this, middleWidth, 100, "201flaviosilva");
+
+    if (this.isMobile) {
+      this.add
+        .text(
+          middleWidth,
+          height - 40,
+          "This game is currently not available on mobile devices.",
+          TextStyle.base
+        )
+        .setOrigin(0.5)
+        .setDepth(10);
+    }
 
     const playersGroup = this.physics.add.group({
       classType: Player,
@@ -99,7 +108,7 @@ export default class Start extends Phaser.Scene {
 
     {
       // Tutorial
-      const tutorial = new Tutorial(
+      new Tutorial(
         this,
         middleWidth - 75,
         height - 120,

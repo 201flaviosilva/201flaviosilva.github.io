@@ -1,3 +1,7 @@
+import Phaser from "phaser";
+
+const LIFE_TIME = 10000;
+
 export default class Power extends Phaser.Physics.Arcade.Sprite {
 	constructor(scene, x, y, powerType) {
 		super(scene, x, y, powerType);
@@ -7,7 +11,8 @@ export default class Power extends Phaser.Physics.Arcade.Sprite {
 
 		this.degreeNum = 0;
 
-		this.liveTime = 0;
+		this.lifeTimer = scene.time.delayedCall(LIFE_TIME, () => this.destroy());
+		this.once("destroy", () => this.lifeTimer.remove());
 	}
 
 	generate() {
@@ -15,14 +20,10 @@ export default class Power extends Phaser.Physics.Arcade.Sprite {
 		this.setVelocityX(150);
 	}
 
-	update(time) {
-		if (!this.liveTime) this.liveTime = time;
-
-		if (this.powerType == "Lazarus") {
+	update() {
+		if (this.powerType === "Lazarus") {
 			this.degreeNum++;
 			this.setAngle(this.degreeNum);
 		}
-
-		if (time > this.liveTime + 10000) this.destroy();
 	}
 }

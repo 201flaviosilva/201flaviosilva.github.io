@@ -1,11 +1,9 @@
-import { Arrays } from "utilidades";
+import Phaser from "phaser";
 
 import GlobalConfigs from "../../Configs";
 
-import { generatePlayerParticles } from "./Particles";
+import { PLAYER_EXPLOSION_QUANTITY, generatePlayerParticles } from "./Particles";
 import ShootGroup from "./Shoot";
-
-const { choice } = Arrays;
 
 export default class Player extends Phaser.Physics.Arcade.Sprite {
   constructor(scene, x, y) {
@@ -23,9 +21,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     this.shootGroup = new ShootGroup(scene.physics.world, scene);
 
     // Particles
-    const { SQUARES_PARTICLES, explosionEmitter, moveEmitter } =
-      generatePlayerParticles(scene, this);
-    this.particles = SQUARES_PARTICLES;
+    const { explosionEmitter, moveEmitter } = generatePlayerParticles(scene, this);
     this.explosionEmitter = explosionEmitter;
     this.moveEmitter = moveEmitter;
 
@@ -47,16 +43,14 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
   }
 
   fire(time) {
-    const sprite = choice(GlobalConfigs.gamingSprites);
-    const shoot = this.shootGroup.getNewShoot(this.x, this.y, sprite);
+    const shoot = this.shootGroup.getNewShoot(this.x, this.y);
     if (shoot) this.timeNextFire = time + this.marginShoots;
   }
 
   hitted() {
     this.isAlive = false;
     this.setTint(0xff0000);
-    this.explosionEmitter.setPosition(this.x, this.y);
-    this.explosionEmitter.explode();
+    this.explosionEmitter.explode(PLAYER_EXPLOSION_QUANTITY, this.x, this.y);
     this.moveEmitter.stop();
   }
 }

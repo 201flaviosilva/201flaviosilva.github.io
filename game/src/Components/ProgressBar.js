@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import GlobalConfigs from '../Configs';
 import { TextStyle } from "../Theme";
 
@@ -15,7 +16,7 @@ export default class ProgressBar extends Phaser.GameObjects.Graphics {
 	}
 
 	updateBar(percentage) {
-		this.percentText.setText("Load: " + Math.round(percentage * 100) + "% - " + this?.lastFileLoad?.key);
+		this.percentText.setText(`Load: ${Math.round(percentage * 100)}% - ${this.lastFileLoad?.key ?? ""}`);
 	}
 
 	fileLoad(file) {

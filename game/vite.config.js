@@ -1,6 +1,6 @@
-// https://vitejs.dev/config/
+import { defineConfig } from "vite";
 
-export default {
+export default defineConfig({
   base: "./", // Define `base` because this deploys to user.github.io/repo-name/
   server: {
     port: 2001,
@@ -10,5 +10,13 @@ export default {
     // Do not inline images and assets to avoid the phaser error
     // "Local data URIs are not supported"
     assetsInlineLimit: 0,
+    rolldownOptions: {
+      output: {
+        // Phaser in its own chunk: game-code deploys no longer invalidate the cached engine
+        codeSplitting: {
+          groups: [{ test: /node_modules[\\/]phaser[\\/]/, name: "phaser" }],
+        },
+      },
+    },
   },
-};
+});

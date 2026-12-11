@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { TextStyle } from "../Theme";
 
 export default class DirectionSign extends Phaser.GameObjects.Sprite {
