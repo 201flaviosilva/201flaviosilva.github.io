@@ -12,7 +12,7 @@
   },
   "main": "src/index.js",
   "scripts": {
-    "start": "vite",
+    "start": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview"
   },

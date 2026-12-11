@@ -47,6 +47,8 @@ export default class Pascal extends Phaser.Scene {
 		GlobalConfigs.debug && this.createDebug();
 
 		this.scene.launch("PascalUI");
+		// The UI runs as its own scene: stop it whenever this scene ends (death, castle or Exit)
+		this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scene.stop("PascalUI"));
 	}
 
 	createDebug() {

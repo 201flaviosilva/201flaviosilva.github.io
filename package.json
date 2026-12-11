@@ -3,7 +3,7 @@
   "scripts": {
     "start": "concurrently -n game,pdf \"npm:start:game\" \"npm:start:pdf\"",
     "start:game": "npm start -w game",
-    "start:pdf": "concurrently -n css,pdf \"sass --watch PDF/style.scss PDF/style.css\" \"five-server PDF --port=8080\"",
+    "start:pdf": "concurrently -n css,pdf \"sass --watch PDF/style.scss PDF/style.css\" \"five-server PDF --port=8080 --watch=PDF\"",
     "build": "npm run build:game && npm run build:dist",
     "build:game": "npm run build -w game",
     "build:dist": "node scripts/build-dist.js",
