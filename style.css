@@ -5,6 +5,7 @@ span,
 li {
   font-family: "Source Code Pro", monospace;
   font-weight: 500;
+  line-height: 1.5;
   font-size: 16px;
   color: #f2f2f2;
 }
@@ -100,7 +101,7 @@ body #modal::backdrop {
 }
 body div.container {
   margin: 0 auto;
-  padding: 0 8px;
+  padding: 24px 32px;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -144,20 +145,29 @@ body div.container header div.dog-tag p.name {
 body div.container main {
   flex: 1;
 }
+body div.container main h2.heading-container {
+  margin-bottom: 12px;
+}
 body div.container main h2.heading-container * {
   font-size: 24px;
 }
 body div.container main div.columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 32px;
+}
+body div.container main section {
+  margin-bottom: 12px;
 }
 body div.container main section.work-experience p.experience-title *,
+body div.container main section.volunteering p.experience-title *,
 body div.container main section.education p.experience-title * {
   font-size: 20px;
 }
 body div.container main section.work-experience span.title,
 body div.container main section.work-experience p.title,
+body div.container main section.volunteering span.title,
+body div.container main section.volunteering p.title,
 body div.container main section.education span.title,
 body div.container main section.education p.title {
   color: #80f2e7;
@@ -165,16 +175,28 @@ body div.container main section.education p.title {
 body div.container main section.work-experience span.role,
 body div.container main section.work-experience span.time,
 body div.container main section.work-experience span.institution,
+body div.container main section.volunteering span.role,
+body div.container main section.volunteering span.time,
+body div.container main section.volunteering span.institution,
 body div.container main section.education span.role,
 body div.container main section.education span.time,
 body div.container main section.education span.institution {
   color: #f28157;
 }
+body div.container main section.work-experience ul.experience-list,
+body div.container main section.volunteering ul.experience-list,
+body div.container main section.education ul.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
 body div.container main section.work-experience li ul,
+body div.container main section.volunteering li ul,
 body div.container main section.education li ul {
   margin-left: 16px;
 }
 body div.container main section.work-experience li ul li p.title,
+body div.container main section.volunteering li ul li p.title,
 body div.container main section.education li ul li p.title {
   font-size: 16px;
 }
